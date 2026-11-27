@@ -153,3 +153,53 @@ h3 {
 main:focus {
   outline: none;
 }
+
+/* Cabecera de sección: título a la izquierda, texto lateral a la derecha */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 56px;
+}
+
+.section-head__text {
+  margin: 0;
+  max-width: 380px;
+  color: var(--muted);
+}
+
+/* Rejilla de tarjetas (Servizi, Magazine): 1 / 2 / 3 columnas */
+.cards {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 700px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1050px) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.arr {
+  opacity: 0;
+  transition:
+    transform 0.3s,
+    opacity 0.3s;
+}
+
+.card:hover .arr {
+  opacity: 1;
+  transform: translateX(6px);
+}

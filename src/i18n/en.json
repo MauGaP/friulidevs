@@ -159,5 +159,277 @@
   "footer.terms": {
     "text": "Terms",
     "_status": "draft"
+  },
+  "hero.eyebrow1": {
+    "text": "Software engineering",
+    "_status": "draft"
+  },
+  "hero.eyebrow2": {
+    "text": "Friuli-Venezia Giulia",
+    "_status": "draft"
+  },
+  "hero.title1": {
+    "text": "We solve problems.",
+    "_status": "draft"
+  },
+  "hero.title2": {
+    "text": "We build software.",
+    "_status": "draft"
+  },
+  "hero.subtitle": {
+    "text": "Custom software, automation and modernisation for companies that want to work better.",
+    "_status": "draft"
+  },
+  "hero.ctaSecondary": {
+    "text": "What we do",
+    "_status": "draft"
+  },
+  "hero.scroll": {
+    "text": "Scroll",
+    "_status": "draft"
+  },
+  "manifesto.1": {
+    "text": "We believe technology should make life *simpler.*",
+    "_status": "draft"
+  },
+  "manifesto.2": {
+    "text": "Every company works in its own way. First we understand yours; then we build what you need to move forward.",
+    "_status": "draft"
+  },
+  "manifesto.3": {
+    "text": "That way you can spend less time on repetitive tasks and more on people, ideas and what really *matters.*",
+    "_status": "draft"
+  },
+  "services.eyebrow": {
+    "text": "Services",
+    "_status": "draft"
+  },
+  "services.title": {
+    "text": "A technology partner for projects of every kind.",
+    "_status": "draft"
+  },
+  "services.text": {
+    "text": "From websites to management software, with the same engineering rigour.",
+    "_status": "draft"
+  },
+  "services.1.title": {
+    "text": "Custom software",
+    "_status": "draft"
+  },
+  "services.1.text": {
+    "text": "We create applications and systems adapted to the way your business works, solving problems according to your needs.",
+    "_status": "draft"
+  },
+  "services.2.title": {
+    "text": "Web development and modernisation",
+    "_status": "draft"
+  },
+  "services.2.text": {
+    "text": "We design and develop websites that reflect your company’s identity and make it easier to stay in touch with your customers.",
+    "_status": "draft"
+  },
+  "services.3.title": {
+    "text": "Process automation",
+    "_status": "draft"
+  },
+  "services.3.text": {
+    "text": "We automate your company’s repetitive tasks, so you can spend your time on what really matters.",
+    "_status": "draft"
+  },
+  "services.4.title": {
+    "text": "Artificial intelligence",
+    "_status": "draft"
+  },
+  "services.4.text": {
+    "text": "We integrate artificial intelligence into your processes to make better use of information, simplify tasks and discover new possibilities.",
+    "_status": "draft"
+  },
+  "services.5.title": {
+    "text": "Systems integration",
+    "_status": "draft"
+  },
+  "services.5.text": {
+    "text": "We connect applications, platforms and devices so they work together and share information without unnecessary manual steps.",
+    "_status": "draft"
+  },
+  "services.6.title": {
+    "text": "Technology modernisation",
+    "_status": "draft"
+  },
+  "services.6.text": {
+    "text": "We evolve your existing systems so they keep pace with the growth of your business, building on what already works.",
+    "_status": "draft"
+  },
+  "services.7.title": {
+    "text": "Technology consulting",
+    "_status": "draft"
+  },
+  "services.7.text": {
+    "text": "We help you make technology decisions and find the solutions best suited to your company’s needs.",
+    "_status": "draft"
+  },
+  "services.8.title": {
+    "text": "Software quality",
+    "_status": "draft"
+  },
+  "services.8.text": {
+    "text": "We identify problems and improve the reliability, performance and quality of your applications with testing and automation strategies.",
+    "_status": "draft"
+  },
+  "services.9.title": {
+    "text": "Mobile app development",
+    "_status": "draft"
+  },
+  "services.9.text": {
+    "text": "We bring your products and services to the devices your customers and colleagues use every day.",
+    "_status": "draft"
+  },
+  "services.10.title": {
+    "text": "Design and user experience",
+    "_status": "draft"
+  },
+  "services.10.text": {
+    "text": "We design intuitive digital experiences, caring for both your brand identity and the needs of the people who use your products.",
+    "_status": "draft"
+  },
+  "method.eyebrow": {
+    "text": "Method",
+    "_status": "draft"
+  },
+  "method.title": {
+    "text": "Layer by layer, from problem to solution.",
+    "_status": "draft"
+  },
+  "method.1.title": {
+    "text": "Understand",
+    "_status": "draft"
+  },
+  "method.1.text": {
+    "text": "We listen, observe how you work and define the real problem.",
+    "_status": "draft"
+  },
+  "method.2.title": {
+    "text": "Design",
+    "_status": "draft"
+  },
+  "method.2.text": {
+    "text": "We choose the simplest architecture that solves the problem.",
+    "_status": "draft"
+  },
+  "method.3.title": {
+    "text": "Build",
+    "_status": "draft"
+  },
+  "method.3.text": {
+    "text": "Iterative development, frequent releases, quality verified at every step.",
+    "_status": "draft"
+  },
+  "method.4.title": {
+    "text": "Evolve",
+    "_status": "draft"
+  },
+  "method.4.text": {
+    "text": "Maintenance and continuous improvement, together with you.",
+    "_status": "draft"
+  },
+  "audience.eyebrow": {
+    "text": "Who we work for",
+    "_status": "draft"
+  },
+  "audience.title": {
+    "text": "For companies that want to work better, every day.",
+    "_status": "draft"
+  },
+  "audience.1": {
+    "text": "Small and medium-sized enterprises",
+    "_status": "draft"
+  },
+  "audience.2": {
+    "text": "Industry and manufacturing",
+    "_status": "draft"
+  },
+  "audience.3": {
+    "text": "Companies modernising their systems",
+    "_status": "draft"
+  },
+  "audience.4": {
+    "text": "Organisations digitalising their processes",
+    "_status": "draft"
+  },
+  "audience.5": {
+    "text": "Anyone looking for tailored solutions",
+    "_status": "draft"
+  },
+  "contact.title": {
+    "text": "Let’s talk about your ideas.",
+    "_status": "draft"
+  },
+  "contact.text": {
+    "text": "Tell us what you have in mind. Let’s see what we can do together.",
+    "_status": "draft"
+  },
+  "form.name": {
+    "text": "Name",
+    "_status": "draft"
+  },
+  "form.namePh": {
+    "text": "Your name",
+    "_status": "draft"
+  },
+  "form.email": {
+    "text": "Email",
+    "_status": "draft"
+  },
+  "form.emailPh": {
+    "text": "Your email",
+    "_status": "draft"
+  },
+  "form.phone": {
+    "text": "Phone",
+    "_status": "draft"
+  },
+  "form.phonePh": {
+    "text": "+39",
+    "_status": "draft"
+  },
+  "form.company": {
+    "text": "Company",
+    "_status": "draft"
+  },
+  "form.companyPh": {
+    "text": "Your company",
+    "_status": "draft"
+  },
+  "form.optional": {
+    "text": "(optional)",
+    "_status": "draft"
+  },
+  "form.message": {
+    "text": "Message",
+    "_status": "draft"
+  },
+  "form.messagePh": {
+    "text": "Tell us what you need…",
+    "_status": "draft"
+  },
+  "form.consentBefore": {
+    "text": "I have read and accept the ",
+    "_status": "draft"
+  },
+  "form.consentLink": {
+    "text": "privacy policy",
+    "_status": "draft"
+  },
+  "form.consentAfter": {
+    "text": ".",
+    "_status": "draft"
+  },
+  "form.submit": {
+    "text": "Send message",
+    "_status": "draft"
+  },
+  "form.success": {
+    "text": "Thank you! We’ll get back to you as soon as possible.",
+    "_status": "draft"
   }
 }

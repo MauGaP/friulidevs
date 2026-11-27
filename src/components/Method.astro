@@ -1,0 +1,127 @@
+---
+import { t, type Locale, type TKey } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const steps = Array.from({ length: 4 }, (_, n) => ({
+  n: String(n + 1).padStart(2, '0'),
+  title: t(locale, `method.${n + 1}.title` as TKey),
+  text: t(locale, `method.${n + 1}.text` as TKey),
+}));
+---
+
+<section id="metodo" class="method" aria-labelledby="metodo-title">
+  <div class="container method__inner">
+    <div class="reveal">
+      <p class="eyebrow">{t(locale, 'method.eyebrow')}</p>
+      <h2 id="metodo-title" class="h2 method__title">
+        {t(locale, 'method.title')}
+      </h2>
+    </div>
+    <div class="steps-wrap">
+      <div class="steps__rail" aria-hidden="true">
+        <span class="steps__rail-fill"></span>
+      </div>
+      <ol class="steps" role="list">
+        {steps.map((s) => (
+          <li class="step slide-left">
+            <span class="step__line" aria-hidden="true" />
+            <span class="step__n" aria-hidden="true">
+              {s.n}
+            </span>
+            <div class="step__body">
+              <h3 class="step__title">
+                <span class="sr-only">{s.n}. </span>
+                {s.title}
+              </h3>
+              <p class="step__text">{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .method {
+    background: var(--surface-2);
+    border-top: 1px solid var(--line-1);
+    border-bottom: 1px solid var(--line-1);
+  }
+  .method__inner {
+    padding-block: var(--section-y);
+  }
+  .method__title {
+    margin-bottom: 64px;
+    max-width: 760px;
+  }
+  .steps-wrap {
+    position: relative;
+    padding-left: 28px;
+  }
+  .steps {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .steps__rail {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--rail);
+  }
+  .steps__rail-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform-origin: top;
+  }
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(80px, 160px) minmax(0, 1fr);
+    gap: 24px;
+    padding: 32px 0;
+  }
+  .step__line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: var(--line-4);
+    transform-origin: left;
+  }
+  .step__n {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 500;
+    font-size: 44px;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .step__body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 40px;
+    align-items: baseline;
+  }
+  .step__title {
+    min-width: 220px;
+    font-stretch: 108%;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+  }
+  .step__text {
+    margin: 0;
+    flex: 1 1 360px;
+    color: var(--muted);
+  }
+</style>

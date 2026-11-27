@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import Services from './Services.astro';
+import Method from './Method.astro';
+import Audience from './Audience.astro';
+import ContactForm from './ContactForm.astro';
+import { t, type Locale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<Base
+  locale={locale}
+  title={t(locale, 'meta.home.title')}
+  description={t(locale, 'meta.home.description')}
+>
+  <Hero locale={locale} />
+  <Services locale={locale} />
+  <Method locale={locale} />
+  <Audience locale={locale} />
+  <ContactForm locale={locale} />
+</Base>

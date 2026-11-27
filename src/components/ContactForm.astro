@@ -1,0 +1,239 @@
+---
+import { localizePath, t, type Locale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+// Líneas decorativas del fondo (del prototipo), en oscuro sobre el fondo piedra.
+const paths = [
+  'M760 120c120-40 260-30 360 40s190 60 320 10',
+  'M700 190c150-50 300-20 400 50s200 70 340 20',
+  'M660 270c170-50 330-10 430 60s220 70 350 30',
+  'M640 360c180-40 350 0 450 70s230 60 350 20',
+  'M650 450c180-30 340 20 440 80s220 50 350 10',
+  'M690 540c160-20 320 30 420 80s210 40 330 0',
+  'M760 630c140-10 280 30 380 70s200 30 300 0',
+  'M1010 330c40-30 110-30 140 10s-20 80-80 70-90-50-60-80z',
+  'M980 320c60-50 160-50 200 10s-30 120-110 110-140-70-90-120z',
+];
+---
+
+<section id="contatti" class="contact" aria-labelledby="contatti-title">
+  <svg
+    class="contact__lines"
+    viewBox="0 0 1440 760"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+    focusable="false"
+    fill="none"
+  >
+    <g class="drift">
+      {paths.map((d) => (
+        <path d={d} />
+      ))}
+    </g>
+  </svg>
+  <div class="contact__inner container reveal">
+    <div class="contact__intro">
+      <h2 id="contatti-title" class="contact__title">
+        {t(locale, 'contact.title')}
+      </h2>
+      <p class="contact__text">{t(locale, 'contact.text')}</p>
+    </div>
+
+    <form class="form" method="post" novalidate data-contact-form>
+      <div class="field">
+        <label for="cf-nome">{t(locale, 'form.name')}</label>
+        <input
+          id="cf-nome"
+          name="nome"
+          required
+          autocomplete="name"
+          placeholder={t(locale, 'form.namePh')}
+        />
+      </div>
+      <div class="field">
+        <label for="cf-email">{t(locale, 'form.email')}</label>
+        <input
+          id="cf-email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder={t(locale, 'form.emailPh')}
+        />
+      </div>
+      <div class="field">
+        <label for="cf-telefono">
+          {t(locale, 'form.phone')} <span class="field__hint">{t(locale, 'form.optional')}</span>
+        </label>
+        <input
+          id="cf-telefono"
+          name="telefono"
+          type="tel"
+          autocomplete="tel"
+          placeholder={t(locale, 'form.phonePh')}
+        />
+      </div>
+      <div class="field">
+        <label for="cf-azienda">
+          {t(locale, 'form.company')} <span class="field__hint">{t(locale, 'form.optional')}</span>
+        </label>
+        <input
+          id="cf-azienda"
+          name="azienda"
+          autocomplete="organization"
+          placeholder={t(locale, 'form.companyPh')}
+        />
+      </div>
+      <div class="field field--full">
+        <label for="cf-messaggio">{t(locale, 'form.message')}</label>
+        <textarea
+          id="cf-messaggio"
+          name="messaggio"
+          rows="5"
+          required
+          placeholder={t(locale, 'form.messagePh')}
+        ></textarea>
+      </div>
+      <div class="field field--full field--check">
+        <input id="cf-privacy" name="privacy" type="checkbox" required />
+        <label for="cf-privacy">
+          {t(locale, 'form.consentBefore')}
+          <a href={localizePath('/privacy/', locale)}>{t(locale, 'form.consentLink')}</a>
+          {t(locale, 'form.consentAfter')}
+        </label>
+      </div>
+      <div class="field--full">
+        <button class="form__submit" type="submit">
+          {t(locale, 'form.submit')} <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contact {
+    position: relative;
+    overflow: hidden;
+    background: var(--accent);
+    color: var(--on-accent);
+    color-scheme: light;
+  }
+  .contact__lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    stroke: var(--on-accent);
+    stroke-opacity: 0.12;
+    stroke-width: 1.2;
+  }
+  .contact__inner {
+    position: relative;
+    padding-block: clamp(80px, 10vw, 128px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px;
+    align-items: flex-start;
+  }
+  .contact__intro {
+    flex: 1 1 380px;
+  }
+  .contact__title {
+    font-stretch: 116%;
+    font-size: clamp(36px, 5.4vw, 76px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  .contact__text {
+    margin: 24px 0 0;
+    max-width: 400px;
+    font-size: 19px;
+    color: var(--on-accent-2);
+  }
+
+  .form {
+    flex: 999 1 520px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 18px 20px;
+    font-size: 15px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field label {
+    font-weight: 600;
+  }
+  .field--full {
+    grid-column: 1 / -1;
+  }
+  .field__hint {
+    font-weight: 400;
+    color: var(--field-hint);
+  }
+  .field input:not([type='checkbox']),
+  .field textarea {
+    min-height: 48px;
+    padding: 0 14px;
+    background: var(--field-bg);
+    border: 1px solid var(--field-line);
+    border-radius: var(--radius);
+    font-weight: 400;
+    color: var(--on-accent);
+  }
+  .field textarea {
+    padding-block: 12px;
+    resize: vertical;
+  }
+  .field ::placeholder {
+    color: var(--field-hint);
+    opacity: 1;
+  }
+  .form :focus-visible {
+    outline-color: var(--on-accent);
+  }
+  .field--check {
+    flex-direction: row;
+    gap: 12px;
+    align-items: flex-start;
+    min-height: 44px;
+  }
+  .field--check input {
+    width: 22px;
+    height: 22px;
+    margin: 2px 0 0;
+    accent-color: var(--on-accent);
+    flex: none;
+  }
+  .field--check label {
+    font-weight: 400;
+  }
+  .field--check a {
+    color: var(--on-accent);
+  }
+  .form__submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 28px;
+    background: var(--bg);
+    color: var(--text);
+    border: 0;
+    border-radius: var(--radius);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .form__submit:hover {
+    background: #1b1f24;
+  }
+</style>

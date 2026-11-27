@@ -1,0 +1,67 @@
+---
+import { t, type Locale, type TKey } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const items = Array.from({ length: 5 }, (_, n) => t(locale, `audience.${n + 1}` as TKey));
+---
+
+<section class="audience container" aria-labelledby="audience-title">
+  <div class="audience__grid">
+    <div class="reveal">
+      <p class="eyebrow">{t(locale, 'audience.eyebrow')}</p>
+      <h2 id="audience-title" class="audience__title">
+        {t(locale, 'audience.title')}
+      </h2>
+    </div>
+    <ul class="audience__list" role="list">
+      {items.map((item) => (
+        <li class="slide-right">
+          <span class="audience__mark" aria-hidden="true" />
+          {item}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .audience {
+    padding-block: var(--section-y);
+  }
+  .audience__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 48px;
+  }
+  .audience__title {
+    font-stretch: 112%;
+    font-size: clamp(30px, 3.6vw, 46px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  .audience__list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .audience__list li {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line-2);
+    font-size: 19px;
+  }
+  .audience__mark {
+    width: 10px;
+    height: 2px;
+    background: var(--accent);
+    flex: none;
+    transform: translateY(-5px);
+  }
+</style>

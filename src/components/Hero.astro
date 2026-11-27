@@ -1,0 +1,271 @@
+---
+import { LINE_COUNT, ACCENT_LINE, linePath } from './hero-lines-geometry';
+import { localizePath, t, type Locale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const home = localizePath('/', locale);
+
+// Estado inicial ("problema") calculado en el build: sin JS se ve igualmente.
+const lines = Array.from({ length: LINE_COUNT }, (_, i) => ({ i, d: linePath(i, 0, 0) }));
+
+// Manifiesto: palabras sueltas; las marcadas con *…* terminan en color acento.
+const paragraphs = (['manifesto.1', 'manifesto.2', 'manifesto.3'] as const).map((key) =>
+  t(locale, key)
+    .split(' ')
+    .map((word) => {
+      const accent = /^\*.+\*$/.test(word);
+      return { text: accent ? word.slice(1, -1) : word, accent };
+    }),
+);
+---
+
+<section id="top" class="hero" data-hero>
+  <div class="hero__stage" aria-hidden="true" data-hero-stage>
+    <svg
+      class="hero__svg hero__contour"
+      viewBox="0 0 1440 900"
+      preserveAspectRatio="xMidYMid slice"
+      fill="none"
+      focusable="false"
+    >
+      {lines.map((l) => (
+        <path data-l={l.i} d={l.d} />
+      ))}
+    </svg>
+    <!-- Lupa: se rellena desde el cliente solo con puntero fino (etapa 3). -->
+    <svg
+      class="hero__svg hero__lens"
+      viewBox="0 0 1440 900"
+      preserveAspectRatio="xMidYMid slice"
+      fill="none"
+      focusable="false"
+      data-hero-lens
+    ></svg>
+    <svg
+      class="hero__svg hero__accent"
+      viewBox="0 0 1440 900"
+      preserveAspectRatio="xMidYMid slice"
+      fill="none"
+      focusable="false"
+    >
+      <path data-l={ACCENT_LINE} d={linePath(ACCENT_LINE, 0, 0)} data-hero-accent></path>
+    </svg>
+  </div>
+
+  <div class="hero__content">
+    <div class="hero__intro container">
+      <p class="hero__eyebrow eyebrow">
+        <span>{t(locale, 'hero.eyebrow1')}</span>
+        <span>{t(locale, 'hero.eyebrow2')}</span>
+      </p>
+      <h1 class="hero__title">
+        <span class="hero__line">
+          <span>{t(locale, 'hero.title1')}</span>
+        </span>
+        <span class="hero__line hero__line--muted">
+          <span>{t(locale, 'hero.title2')}</span>
+        </span>
+      </h1>
+      <p class="hero__subtitle">{t(locale, 'hero.subtitle')}</p>
+      <div class="hero__ctas">
+        <a class="btn btn--primary" href={`${home}#contatti`}>
+          {t(locale, 'cta.contact')} <span aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn--secondary" href={`${home}#servizi`}>
+          {t(locale, 'hero.ctaSecondary')}
+        </a>
+      </div>
+      <div class="hero__scroll" aria-hidden="true">
+        <span class="hero__pulse"></span>
+        {t(locale, 'hero.scroll')}
+      </div>
+    </div>
+
+    <div class="hero__manifesto container">
+      <div class="manifesto">
+        {paragraphs.map((words) => (
+          <p>
+            {words.map((w) => (
+              <span class:list={['w', { 'w--accent': w.accent }]}>{w.text} </span>
+            ))}
+          </p>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    border-bottom: 1px solid var(--line-1);
+  }
+
+  /* Escenario anclado con las líneas */
+  .hero__stage {
+    position: sticky;
+    top: 0;
+    height: var(--stage-h);
+    overflow: hidden;
+  }
+  .hero__svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+  .hero__contour {
+    stroke: var(--accent);
+    stroke-opacity: 0.22;
+    stroke-width: 1.2;
+  }
+  .hero__lens {
+    stroke: var(--accent-light);
+    stroke-opacity: 0.85;
+    stroke-width: 1.4;
+    -webkit-mask-image: radial-gradient(
+      circle 240px at var(--mx, 72%) var(--my, 44%),
+      #000,
+      transparent 72%
+    );
+    mask-image: radial-gradient(
+      circle 240px at var(--mx, 72%) var(--my, 44%),
+      #000,
+      transparent 72%
+    );
+  }
+  .hero__accent {
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+  .hero__accent path {
+    opacity: 0;
+  }
+
+  /* Contenido sobre el escenario */
+  .hero__content {
+    position: relative;
+    margin-top: calc(var(--stage-h) * -1);
+    pointer-events: none;
+  }
+  .hero__intro,
+  .hero__manifesto {
+    pointer-events: auto;
+  }
+  .hero__intro {
+    min-height: calc(var(--stage-h) - var(--header-h));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* Eyebrow en dos bloques que nunca se parten por dentro */
+  .hero__eyebrow {
+    margin: 0 0 28px;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.8em;
+    row-gap: 6px;
+    overflow: hidden;
+  }
+  .hero__eyebrow span {
+    white-space: nowrap;
+  }
+  .hero__eyebrow span + span {
+    position: relative;
+  }
+  .hero__eyebrow span + span::before {
+    content: '·';
+    position: absolute;
+    left: -1.15em;
+  }
+
+  .hero__title {
+    /* Sin max-width (980px en el prototipo partía "Risolviamo problemi." a 104px):
+       el contenedor ya limita el ancho y así cada frase ocupa una línea en escritorio. */
+    font-stretch: 118%;
+    font-size: clamp(44px, 7.4vw, 104px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+  .hero__line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+  }
+  .hero__line > span {
+    display: block;
+  }
+  .hero__line--muted {
+    color: var(--muted);
+  }
+
+  .hero__subtitle {
+    margin: 36px 0 0;
+    max-width: 560px;
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--text-2);
+  }
+  .hero__ctas {
+    margin-top: 44px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .hero__scroll {
+    margin-top: clamp(48px, 7vw, 88px);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+  }
+  .hero__pulse {
+    display: block;
+    width: 1px;
+    height: 36px;
+    background: var(--accent);
+    transform-origin: top;
+  }
+
+  /* Manifiesto */
+  .hero__manifesto {
+    padding-top: 8px;
+    min-height: min(85vh, 800px);
+    display: flex;
+    align-items: flex-start;
+  }
+  .manifesto {
+    max-width: 1060px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7em;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-stretch: 108%;
+    font-size: clamp(26px, 3.2vw, 44px);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    text-shadow:
+      0 0 24px var(--bg),
+      0 0 8px var(--bg);
+  }
+  .manifesto p {
+    margin: 0;
+  }
+  /* Estado final por defecto (sin soporte de scroll-driven o con movimiento reducido) */
+  .w {
+    color: var(--text);
+  }
+  .w--accent {
+    color: var(--accent);
+  }
+</style>
