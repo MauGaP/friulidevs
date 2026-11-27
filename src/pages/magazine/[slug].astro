@@ -1,0 +1,18 @@
+---
+import ArticleView from '../../components/ArticleView.astro';
+import { articleSlug, getArticles, type Article } from '../../lib/magazine';
+
+export async function getStaticPaths() {
+  const articles = await getArticles('it');
+  return articles.map((article) => ({
+    params: { slug: articleSlug(article) },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: Article;
+}
+---
+
+<ArticleView article={Astro.props.article} />

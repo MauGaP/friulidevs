@@ -4,6 +4,7 @@ import Hero from './Hero.astro';
 import Services from './Services.astro';
 import Method from './Method.astro';
 import Audience from './Audience.astro';
+import MagazinePreview from './MagazinePreview.astro';
 import ContactForm from './ContactForm.astro';
 import { t, type Locale } from '../i18n/utils';
 
@@ -22,5 +23,6 @@ const { locale } = Astro.props;
   <Services locale={locale} />
   <Method locale={locale} />
   <Audience locale={locale} />
+  <MagazinePreview locale={locale} />
   <ContactForm locale={locale} />
 </Base>

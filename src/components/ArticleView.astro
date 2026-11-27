@@ -1,0 +1,163 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+import {
+  articlePath,
+  findTranslation,
+  formatDate,
+  hasArticles,
+  type Article,
+} from '../lib/magazine';
+import { localizePath, t, type Locale } from '../i18n/utils';
+
+interface Props {
+  article: Article;
+}
+const { article } = Astro.props;
+const { data } = article;
+const locale = data.lang;
+const otherLocale: Locale = locale === 'it' ? 'en' : 'it';
+
+const { Content } = await render(article);
+const translation = await findTranslation(article, otherLocale);
+const path = articlePath(article);
+
+// Sin traducción: no se anuncia hreflang y el selector lleva al Magazine (o a la home) del otro idioma.
+const fallback = (await hasArticles(otherLocale))
+  ? localizePath('/magazine/', otherLocale)
+  : localizePath('/', otherLocale);
+const alternates = translation
+  ? { [locale]: path, [otherLocale]: articlePath(translation) }
+  : { [locale]: path };
+
+const og = await getImage({ src: data.cover, width: 1200, height: 630, format: 'jpg' });
+const siteUrl = Astro.site ?? new URL(Astro.url.origin);
+const isoDate = data.pubDate.toISOString().slice(0, 10);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: data.title,
+  description: data.description,
+  datePublished: isoDate,
+  inLanguage: locale,
+  image: new URL(og.src, siteUrl).href,
+  mainEntityOfPage: new URL(path, siteUrl).href,
+  author: { '@type': 'Organization', name: site.name },
+  publisher: { '@type': 'Organization', name: site.name },
+};
+---
+
+<Base
+  locale={locale}
+  title={`${data.title} — ${site.name}`}
+  description={data.description}
+  alternates={alternates}
+  langFallback={{ [otherLocale]: fallback }}
+  ogType="article"
+  ogImage={og.src}
+  jsonLd={jsonLd}
+>
+  <article class="article">
+    <header class="article__head container">
+      <a class="article__back" href={localizePath('/magazine/', locale)}>
+        <span aria-hidden="true">←</span>
+        {t(locale, 'magazine.back')}
+      </a>
+      <p class="article__meta">
+        <span class="article__category">{data.category}</span>
+        <span aria-hidden="true">·</span>
+        <time datetime={isoDate}>{formatDate(data.pubDate, locale)}</time>
+      </p>
+      <h1 class="article__title">{data.title}</h1>
+      <p class="article__desc">{data.description}</p>
+      {translation && (
+        <a
+          class="article__lang"
+          href={articlePath(translation)}
+          hreflang={otherLocale}
+          lang={otherLocale}
+        >
+          {t(locale, 'magazine.readIn')} <span aria-hidden="true">→</span>
+        </a>
+      )}
+    </header>
+    <div class="article__cover container">
+      <Image
+        src={data.cover}
+        alt={data.coverAlt}
+        widths={[640, 960, 1280, 1600]}
+        sizes="(min-width: 1280px) 1184px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="article__body prose container">
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .article__head {
+    padding-top: clamp(48px, 7vw, 96px);
+    max-width: calc(68ch + 2 * var(--gutter));
+  }
+  .article__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .article__meta {
+    margin: 32px 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .article__category {
+    color: var(--accent);
+  }
+  .article__title {
+    font-stretch: 112%;
+    font-size: clamp(34px, 4.8vw, 62px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+  .article__desc {
+    margin: 24px 0 0;
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--text-2);
+  }
+  .article__lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 16px;
+  }
+  .article__cover {
+    margin-top: 48px;
+  }
+  .article__cover :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--surface-3);
+  }
+  .article__body {
+    padding-top: 56px;
+    padding-bottom: var(--section-y);
+  }
+</style>

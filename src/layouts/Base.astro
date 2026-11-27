@@ -13,6 +13,7 @@ import Header, { type NavItem } from '../components/Header.astro';
 import MobileMenu from '../components/MobileMenu.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../config/site';
+import { hasArticles } from '../lib/magazine';
 import {
   alternatePaths,
   defaultLocale,
@@ -27,8 +28,13 @@ interface Props {
   locale: Locale;
   title: string;
   description: string;
-  /** Rutas de esta página en cada idioma. Por defecto, la misma ruta con el otro prefijo. */
+  /**
+   * Rutas de esta página en cada idioma (se anuncian con hreflang).
+   * Por defecto, la misma ruta con el otro prefijo.
+   */
   alternates?: Partial<Record<Locale, string>>;
+  /** Destino del selector de idioma cuando la página no existe en ese idioma. */
+  langFallback?: Partial<Record<Locale, string>>;
   ogType?: 'website' | 'article';
   ogImage?: string;
   noindex?: boolean;
@@ -41,6 +47,7 @@ const {
   title,
   description,
   alternates: alternatesProp,
+  langFallback,
   ogType = 'website',
   ogImage = '/og-default.png',
   noindex = false,
@@ -50,7 +57,7 @@ const {
 const siteUrl = Astro.site ?? new URL(Astro.url.origin);
 const defaults = alternatePaths(Astro.url.pathname);
 // Si una página no existe en un idioma, se pasa explícitamente y no se anuncia su hreflang.
-const alternates = { ...defaults, ...alternatesProp };
+const alternates = { ...defaults, ...langFallback, ...alternatesProp };
 const hreflangs = alternatesProp
   ? locales.filter((l) => alternatesProp[l] !== undefined || l === locale)
   : [...locales];
@@ -59,8 +66,8 @@ const canonical = new URL(Astro.url.pathname, siteUrl).href;
 const ogImageUrl = new URL(ogImage, siteUrl).href;
 
 const home = localizePath('/', locale);
-// TODO etapa 4: mostrar el enlace solo si hay artículos publicados en el Magazine.
-const showMagazine = false;
+// El Magazine solo aparece en la navegación si hay artículos publicados.
+const showMagazine = await hasArticles(locale);
 const nav: NavItem[] = [
   { href: `${home}#servizi`, label: t(locale, 'nav.services') },
   { href: `${home}#metodo`, label: t(locale, 'nav.method') },
@@ -107,6 +114,14 @@ const organization = {
     <meta name="theme-color" content="#0E1013" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    {showMagazine && (
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        title={t(locale, 'magazine.rss')}
+        href={localizePath('/rss.xml', locale)}
+      />
+    )}
 
     <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />

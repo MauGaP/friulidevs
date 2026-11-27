@@ -1,0 +1,117 @@
+---
+import { Image } from 'astro:assets';
+import { articlePath, formatDate, type Article } from '../lib/magazine';
+
+interface Props {
+  article: Article;
+  headingLevel?: 'h2' | 'h3';
+  featured?: boolean;
+  /** La primera portada visible se carga sin lazy para no penalizar el LCP. */
+  eager?: boolean;
+}
+const { article, headingLevel = 'h3', featured = false, eager = false } = Astro.props;
+const { data } = article;
+const Heading = headingLevel;
+---
+
+<article class:list={['post', { 'post--featured': featured }]}>
+  <Image
+    class="post__cover"
+    src={data.cover}
+    alt=""
+    widths={featured ? [640, 960, 1280] : [400, 640, 800]}
+    sizes={
+      featured
+        ? '(min-width: 1050px) 66vw, 100vw'
+        : '(min-width: 1050px) 33vw, (min-width: 700px) 50vw, 100vw'
+    }
+    loading={eager ? 'eager' : 'lazy'}
+  />
+  <p class="post__meta">
+    <span>{data.category}</span>
+    <span class="arr" aria-hidden="true">
+      →
+    </span>
+  </p>
+  <Heading class="post__title">
+    <a href={articlePath(article)}>{data.title}</a>
+  </Heading>
+  <p class="post__desc">{data.description}</p>
+  <time class="post__date" datetime={data.pubDate.toISOString().slice(0, 10)}>
+    {formatDate(data.pubDate, data.lang)}
+  </time>
+</article>
+
+<style>
+  .post {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 16px 24px;
+    min-height: 260px;
+    background: var(--surface-2);
+    border: 1px solid var(--line-1);
+    transition: background 0.35s;
+  }
+  .post:hover {
+    background: var(--surface-3);
+  }
+  .post:focus-within {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .post__cover {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--surface-3);
+  }
+  .post__meta,
+  .post__title,
+  .post__desc,
+  .post__date {
+    margin: 0;
+    padding: 0 12px;
+  }
+  .post__meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .post__title {
+    font-stretch: 106%;
+    font-size: 23px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .post--featured .post__title {
+    font-size: clamp(26px, 2.6vw, 34px);
+  }
+  /* Toda la tarjeta es clicable a través del enlace del título */
+  .post__title a {
+    text-decoration: none;
+  }
+  .post__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .post__title a:focus-visible {
+    outline: none;
+  }
+  .post__desc {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .post__date {
+    margin-top: auto;
+    font-size: 14px;
+    color: var(--muted-2);
+  }
+</style>

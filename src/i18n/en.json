@@ -431,5 +431,33 @@
   "form.success": {
     "text": "Thank you! We’ll get back to you as soon as possible.",
     "_status": "draft"
+  },
+  "meta.magazine.description": {
+    "text": "Technology, ideas and opinions from the industry.",
+    "_status": "draft"
+  },
+  "magazine.title": {
+    "text": "Technology, ideas and opinions from the industry.",
+    "_status": "draft"
+  },
+  "magazine.all": {
+    "text": "All articles",
+    "_status": "draft"
+  },
+  "magazine.back": {
+    "text": "All articles",
+    "_status": "draft"
+  },
+  "magazine.published": {
+    "text": "Published on",
+    "_status": "draft"
+  },
+  "magazine.readIn": {
+    "text": "Leggi in italiano",
+    "_status": "draft"
+  },
+  "magazine.rss": {
+    "text": "Magazine RSS feed",
+    "_status": "draft"
   }
 }

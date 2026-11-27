@@ -106,5 +106,12 @@
   "form.consentLink": "informativa sulla privacy",
   "form.consentAfter": ".",
   "form.submit": "Invia messaggio",
-  "form.success": "Grazie! Ti risponderemo al più presto."
+  "form.success": "Grazie! Ti risponderemo al più presto.",
+  "meta.magazine.description": "Tecnologia, idee e opinioni dal settore.",
+  "magazine.title": "Tecnologia, idee e opinioni dal settore.",
+  "magazine.all": "Tutti gli articoli",
+  "magazine.back": "Tutti gli articoli",
+  "magazine.published": "Pubblicato il",
+  "magazine.readIn": "Read in English",
+  "magazine.rss": "Feed RSS del Magazine"
 }

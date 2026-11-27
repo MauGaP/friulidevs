@@ -1,0 +1,12 @@
+---
+// Ruta "rest" a propósito: si no hay artículos publicados, getStaticPaths no devuelve
+// nada y la página /magazine/ no existe (nada de páginas vacías tipo "Próximamente").
+import MagazineIndex from '../../../components/MagazineIndex.astro';
+import { hasArticles } from '../../../lib/magazine';
+
+export async function getStaticPaths() {
+  return (await hasArticles('en')) ? [{ params: { index: undefined } }] : [];
+}
+---
+
+<MagazineIndex locale="en" />

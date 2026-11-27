@@ -1,0 +1,58 @@
+---
+// Las tres últimas publicaciones. Sin artículos publicados, la sección no se renderiza.
+import MagazineCard from './MagazineCard.astro';
+import { getArticles } from '../lib/magazine';
+import { localizePath, t, type Locale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const latest = (await getArticles(locale)).slice(0, 3);
+---
+
+{latest.length > 0 && (
+  <section id="magazine" class="mag" aria-labelledby="magazine-title">
+    <div class="container mag__inner">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">{t(locale, 'magazine.name')}</p>
+          <h2 id="magazine-title" class="h2">
+            {t(locale, 'magazine.title')}
+          </h2>
+        </div>
+        <a class="mag__all" href={localizePath('/magazine/', locale)}>
+          {t(locale, 'magazine.all')} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <ul class="cards" role="list">
+        {latest.map((article) => (
+          <li class="card card-slot">
+            <MagazineCard article={article} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .mag {
+    border-top: 1px solid var(--line-1);
+  }
+  .mag__inner {
+    padding-block: var(--section-y);
+  }
+  .mag__all {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-slot {
+    display: flex;
+  }
+  .card-slot > :global(.post) {
+    flex: 1;
+  }
+</style>

@@ -203,3 +203,100 @@ main:focus {
   opacity: 1;
   transform: translateX(6px);
 }
+
+/* Tipografía de lectura (cuerpo de los artículos) */
+.prose {
+  max-width: calc(68ch + 2 * var(--gutter));
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+
+.prose > * {
+  margin-block: 0 1.1em;
+}
+
+.prose h2,
+.prose h3 {
+  margin-top: 2em;
+  margin-bottom: 0.6em;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.prose h2 {
+  font-stretch: 110%;
+  font-size: clamp(26px, 2.6vw, 32px);
+}
+
+.prose h3 {
+  font-stretch: 106%;
+  font-size: 22px;
+}
+
+.prose a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+.prose a:hover {
+  color: var(--accent-light);
+}
+
+.prose strong {
+  color: var(--text);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose li::marker {
+  color: var(--accent);
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding-left: 20px;
+  border-left: 2px solid var(--accent);
+  font-family: var(--font-display);
+  font-stretch: 106%;
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+.prose :not(pre) > code {
+  padding: 0.1em 0.35em;
+  background: var(--surface-3);
+  border-radius: var(--radius);
+}
+
+.prose pre {
+  padding: 20px;
+  overflow-x: auto;
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.prose img {
+  height: auto;
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--line-2);
+}
