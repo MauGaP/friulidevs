@@ -20,6 +20,10 @@ export default defineConfig({
     defaultLocale: 'it',
     routing: { prefixDefaultLocale: false },
   },
+  markdown: {
+    // Tema con contraste AA también en los comentarios (github-dark se queda en 3:1).
+    shikiConfig: { theme: 'github-dark-high-contrast' },
+  },
   env: {
     schema: {
       // Formulario de contacto (API transaccional de Brevo). Opcionales para que el build

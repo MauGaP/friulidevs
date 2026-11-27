@@ -3,8 +3,11 @@ import { localizePath, type Locale } from '../i18n/utils';
 
 export type Article = CollectionEntry<'magazine'>;
 
-/** Los borradores solo se ven en desarrollo (`npm run dev`), nunca en el build. */
-const includeDrafts = import.meta.env.DEV;
+/**
+ * Los borradores solo se ven en desarrollo (`npm run dev`) o en el build de los tests
+ * (MAGAZINE_INCLUDE_DRAFTS=1, ver `npm run test:e2e`). Nunca en el build de producción.
+ */
+const includeDrafts = import.meta.env.DEV || process.env.MAGAZINE_INCLUDE_DRAFTS === '1';
 
 /** Artículos visibles de un idioma, del más reciente al más antiguo. */
 export async function getArticles(locale: Locale): Promise<Article[]> {
