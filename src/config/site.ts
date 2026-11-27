@@ -7,7 +7,6 @@ export const site = {
   vat: '[P.IVA]',
   email: '[EMAIL]',
   linkedinUrl: '[URL]',
-  cookiePolicyUrl: '[URL]',
   region: 'Friuli-Venezia Giulia',
   country: 'IT',
 } as const;

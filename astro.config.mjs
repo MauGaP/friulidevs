@@ -13,6 +13,8 @@ export default defineConfig({
   adapter: node({ mode: 'standalone' }),
   server: { host: '0.0.0.0' },
   trailingSlash: 'ignore',
+  // Sin scripts inline: así la CSP de server.mjs puede usar script-src 'self'.
+  vite: { build: { assetsInlineLimit: 0 } },
   i18n: {
     locales: ['it', 'en'],
     defaultLocale: 'it',

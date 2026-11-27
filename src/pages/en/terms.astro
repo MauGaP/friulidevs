@@ -1,0 +1,17 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import { t } from '../../i18n/utils';
+
+const locale = 'en';
+---
+
+<Legal
+  locale={locale}
+  title={t(locale, 'terms.title')}
+  metaTitle={t(locale, 'meta.terms.title')}
+  description={t(locale, 'meta.terms.description')}
+  alternates={{ it: '/termini/', en: '/en/terms/' }}
+>
+  <!-- Texto legal pendiente de redacción y revisión: no rellenar sin validación. -->
+  <p class="placeholder">{t(locale, 'terms.placeholder')}</p>
+</Legal>

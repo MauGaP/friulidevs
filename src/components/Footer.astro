@@ -16,7 +16,12 @@ const { locale } = Astro.props;
         <a href={localizePath('/privacy/', locale)}>{t(locale, 'footer.privacy')}</a>
       </li>
       <li>
-        <a href={site.cookiePolicyUrl}>{t(locale, 'footer.cookie')}</a>
+        <a href={localizePath('/privacy/#cookie', locale)}>{t(locale, 'footer.cookie')}</a>
+      </li>
+      <li>
+        <a href={locale === 'it' ? '/termini/' : localizePath('/terms/', locale)}>
+          {t(locale, 'footer.terms')}
+        </a>
       </li>
       <li>
         <a href={site.linkedinUrl} rel="noopener">

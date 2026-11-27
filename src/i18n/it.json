@@ -1,38 +1,42 @@
 {
   "site.name": "FriuliDevs",
   "site.region": "Friuli-Venezia Giulia, Italia",
-
   "meta.home.title": "FriuliDevs — Ingegneria del software in Friuli-Venezia Giulia",
   "meta.home.description": "Software su misura, automazione e modernizzazione per aziende che vogliono lavorare meglio.",
   "meta.notFound.title": "Pagina non trovata — FriuliDevs",
   "meta.notFound.description": "La pagina che cerchi non esiste o è stata spostata.",
-
   "a11y.skip": "Salta al contenuto",
   "a11y.home": "FriuliDevs, home",
   "a11y.mainNav": "Principale",
   "a11y.footerNav": "Link legali e social",
-
   "lang.label": "Lingua",
   "lang.it": "Italiano",
   "lang.en": "English",
-
   "nav.services": "Servizi",
   "nav.method": "Metodo",
   "nav.contact": "Contatti",
   "magazine.name": "Magazine",
-
   "menu.label": "Menu",
   "menu.open": "Apri menu",
   "menu.close": "Chiudi menu",
-
   "cta.contact": "Parliamo delle tue idee",
-
   "footer.vat": "P.IVA",
   "footer.privacy": "Privacy",
   "footer.cookie": "Cookie",
   "footer.linkedin": "LinkedIn",
-
   "notFound.title": "Pagina non trovata.",
   "notFound.text": "La pagina che cerchi non esiste o è stata spostata.",
-  "notFound.back": "Torna alla home"
+  "notFound.back": "Torna alla home",
+  "meta.privacy.title": "Informativa sulla privacy — FriuliDevs",
+  "meta.privacy.description": "Informativa sul trattamento dei dati personali di FriuliDevs.",
+  "meta.terms.title": "Termini e condizioni — FriuliDevs",
+  "meta.terms.description": "Termini e condizioni d’uso del sito di FriuliDevs.",
+  "legal.eyebrow": "Informazioni legali",
+  "privacy.title": "Informativa sulla privacy",
+  "privacy.placeholder": "[Testo dell’informativa da redigere e revisionare]",
+  "privacy.cookieTitle": "Cookie",
+  "privacy.cookiePlaceholder": "[Informativa sui cookie da redigere e revisionare]",
+  "terms.title": "Termini e condizioni",
+  "terms.placeholder": "[Testo dei termini e condizioni da redigere e revisionare]",
+  "footer.terms": "Termini"
 }
