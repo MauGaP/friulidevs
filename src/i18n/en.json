@@ -1,0 +1,52 @@
+{
+  "_comment": "Borrador de traducción fiel del italiano. Cada cadena con \"_status\": \"draft\" está pendiente de revisión; al aprobarla, quitar _status o sustituir el objeto por la cadena.",
+
+  "site.name": { "text": "FriuliDevs", "_status": "draft" },
+  "site.region": { "text": "Friuli-Venezia Giulia, Italy", "_status": "draft" },
+
+  "meta.home.title": {
+    "text": "FriuliDevs — Software engineering in Friuli-Venezia Giulia",
+    "_status": "draft"
+  },
+  "meta.home.description": {
+    "text": "Custom software, automation and modernisation for companies that want to work better.",
+    "_status": "draft"
+  },
+  "meta.notFound.title": { "text": "Page not found — FriuliDevs", "_status": "draft" },
+  "meta.notFound.description": {
+    "text": "The page you are looking for does not exist or has been moved.",
+    "_status": "draft"
+  },
+
+  "a11y.skip": { "text": "Skip to content", "_status": "draft" },
+  "a11y.home": { "text": "FriuliDevs, home", "_status": "draft" },
+  "a11y.mainNav": { "text": "Main", "_status": "draft" },
+  "a11y.footerNav": { "text": "Legal and social links", "_status": "draft" },
+
+  "lang.label": { "text": "Language", "_status": "draft" },
+  "lang.it": { "text": "Italiano", "_status": "draft" },
+  "lang.en": { "text": "English", "_status": "draft" },
+
+  "nav.services": { "text": "Services", "_status": "draft" },
+  "nav.method": { "text": "Method", "_status": "draft" },
+  "nav.contact": { "text": "Contact", "_status": "draft" },
+  "magazine.name": { "text": "Magazine", "_status": "draft" },
+
+  "menu.label": { "text": "Menu", "_status": "draft" },
+  "menu.open": { "text": "Open menu", "_status": "draft" },
+  "menu.close": { "text": "Close menu", "_status": "draft" },
+
+  "cta.contact": { "text": "Let’s talk about your ideas", "_status": "draft" },
+
+  "footer.vat": { "text": "VAT no.", "_status": "draft" },
+  "footer.privacy": { "text": "Privacy", "_status": "draft" },
+  "footer.cookie": { "text": "Cookies", "_status": "draft" },
+  "footer.linkedin": { "text": "LinkedIn", "_status": "draft" },
+
+  "notFound.title": { "text": "Page not found.", "_status": "draft" },
+  "notFound.text": {
+    "text": "The page you are looking for does not exist or has been moved.",
+    "_status": "draft"
+  },
+  "notFound.back": { "text": "Back to home", "_status": "draft" }
+}

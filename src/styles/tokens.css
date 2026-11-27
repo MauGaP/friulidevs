@@ -1,0 +1,41 @@
+:root {
+  /* Superficies */
+  --bg: #0e1013;
+  --surface: #121519; /* tarjetas de servicios */
+  --surface-2: #14171b; /* sección Metodo, tarjetas Magazine */
+  --surface-3: #1b1f24; /* placeholder de imagen */
+  /* Líneas */
+  --line-1: #23272d; /* bordes de sección y tarjeta */
+  --line-2: #2a2e34; /* separadores de lista */
+  --line-3: #343941; /* bordes de controles */
+  --line-4: #3a3f47; /* botón secundario, líneas del método */
+  --rail: #262a30; /* fondo de la barra del método */
+  /* Texto */
+  --text: #ece8e1;
+  --text-2: #c4c0b8;
+  --muted: #9a9690;
+  --muted-2: #8c8882;
+  /* Acento "piedra" */
+  --accent: #c9b48a;
+  --accent-light: #e4d3ae; /* líneas bajo la lupa del hero */
+  --on-accent: #0e1013;
+  --on-accent-2: #2a2620; /* texto secundario sobre fondo piedra */
+  /* Formulario (sobre fondo piedra) */
+  --field-bg: #d9c9a6;
+  --field-line: #6e6352;
+  --field-hint: #3e382e;
+
+  --font-display: 'Archivo Variable', system-ui, sans-serif; /* titulares, font-stretch 106–125% */
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace; /* etiquetas en mayúsculas */
+
+  --container: 1280px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --section-y: clamp(80px, 10vw, 140px);
+  --radius: 2px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Derivados */
+  --header-h: 66px;
+  --stage-h: min(100vh, 960px);
+}

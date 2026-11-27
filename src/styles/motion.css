@@ -1,0 +1,15 @@
+/*
+ * Reglas generales de movimiento.
+ * Las animaciones ligadas al scroll se añaden en la etapa 3, siempre dentro de
+ * @supports (animation-timeline: view()) para que sin soporte todo quede en su estado final.
+ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

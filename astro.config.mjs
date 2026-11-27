@@ -1,0 +1,26 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import node from '@astrojs/node';
+import sitemap from '@astrojs/sitemap';
+
+// [DOMINIO] — sustituir por el dominio definitivo (p. ej. https://friulidevs.it).
+// `.example` es un TLD reservado: sirve de marcador hasta tener el dato.
+const SITE = 'https://dominio.example';
+
+export default defineConfig({
+  site: SITE,
+  output: 'static',
+  adapter: node({ mode: 'standalone' }),
+  server: { host: '0.0.0.0' },
+  trailingSlash: 'ignore',
+  i18n: {
+    locales: ['it', 'en'],
+    defaultLocale: 'it',
+    routing: { prefixDefaultLocale: false },
+  },
+  integrations: [
+    sitemap({
+      i18n: { defaultLocale: 'it', locales: { it: 'it', en: 'en' } },
+    }),
+  ],
+});

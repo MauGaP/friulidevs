@@ -1,0 +1,54 @@
+---
+import { locales, t, type Locale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+  alternates: Record<Locale, string>;
+  class?: string;
+}
+const { locale, alternates, class: className } = Astro.props;
+---
+
+<div class:list={['lang', className]} role="group" aria-label={t(locale, 'lang.label')}>
+  {locales.map((l) => (
+    <a href={alternates[l]} hreflang={l} lang={l} aria-current={l === locale ? 'true' : undefined}>
+      {l.toUpperCase()}
+      <span class="sr-only"> {t(l, `lang.${l}`)}</span>
+    </a>
+  ))}
+</div>
+
+<style>
+  .lang {
+    display: flex;
+    border: 1px solid var(--line-3);
+    border-radius: 999px;
+    padding: 3px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    min-width: 44px;
+    border-radius: 999px;
+    color: var(--text-2);
+    text-decoration: none;
+  }
+  /* Amplía el área táctil a 44px sin cambiar el tamaño visual de la píldora */
+  a::after {
+    content: '';
+    position: absolute;
+    inset: -4px 0;
+  }
+  a:hover {
+    color: var(--accent);
+  }
+  a[aria-current='true'] {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+</style>

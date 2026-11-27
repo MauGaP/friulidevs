@@ -1,0 +1,136 @@
+---
+import Logo from './Logo.astro';
+import LangSwitch from './LangSwitch.astro';
+import { localizePath, t, type Locale } from '../i18n/utils';
+
+export interface NavItem {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  locale: Locale;
+  alternates: Record<Locale, string>;
+  nav: NavItem[];
+}
+const { locale, alternates, nav } = Astro.props;
+const home = localizePath('/', locale);
+---
+
+<header class="header">
+  <nav class="header__inner container" aria-label={t(locale, 'a11y.mainNav')}>
+    <a class="header__logo" href={home} aria-label={t(locale, 'a11y.home')}>
+      <Logo />
+    </a>
+    <div class="header__spacer"></div>
+    <ul class="header__links" role="list">
+      {nav.map((item) => (
+        <li>
+          <a href={item.href}>{item.label}</a>
+        </li>
+      ))}
+    </ul>
+    <LangSwitch class="header__lang" locale={locale} alternates={alternates} />
+    <button
+      id="fd-burger"
+      class="header__burger"
+      type="button"
+      aria-label={t(locale, 'menu.open')}
+      aria-expanded="false"
+      aria-controls="fd-menu"
+      aria-haspopup="dialog"
+    >
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 22 22"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="square"
+      >
+        <path d="M3 6h16"></path>
+        <path d="M3 11h16"></path>
+        <path d="M9 16h10"></path>
+      </svg>
+    </button>
+  </nav>
+  <div class="header__progress" aria-hidden="true"></div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: rgb(14 16 19 / 0.86);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line-1);
+  }
+  .header__inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: calc(var(--header-h) - 1px);
+    padding-block: 9px;
+  }
+  .header__logo {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .header__spacer {
+    flex: 1 1 auto;
+  }
+  .header__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+  }
+  .header__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .header__burger {
+    display: none;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid var(--line-3);
+    border-radius: var(--radius);
+    color: var(--text);
+    cursor: pointer;
+  }
+  /* Barra de progreso de lectura: se activa en la etapa de movimiento */
+  .header__progress {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: left;
+  }
+
+  @media (max-width: 860px) {
+    .header__links,
+    .header__inner :global(.header__lang) {
+      display: none;
+    }
+    .header__burger {
+      display: inline-flex;
+    }
+  }
+</style>

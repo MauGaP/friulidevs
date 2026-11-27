@@ -1,0 +1,149 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/motion.css';
+
+import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+
+import Header, { type NavItem } from '../components/Header.astro';
+import MobileMenu from '../components/MobileMenu.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config/site';
+import {
+  alternatePaths,
+  defaultLocale,
+  localizePath,
+  locales,
+  ogLocales,
+  t,
+  type Locale,
+} from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Rutas de esta página en cada idioma. Por defecto, la misma ruta con el otro prefijo. */
+  alternates?: Partial<Record<Locale, string>>;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  noindex?: boolean;
+  /** JSON-LD adicional específico de la página (p. ej. Article). */
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  locale,
+  title,
+  description,
+  alternates: alternatesProp,
+  ogType = 'website',
+  ogImage = '/og-default.png',
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const siteUrl = Astro.site ?? new URL(Astro.url.origin);
+const defaults = alternatePaths(Astro.url.pathname);
+// Si una página no existe en un idioma, se pasa explícitamente y no se anuncia su hreflang.
+const alternates = { ...defaults, ...alternatesProp };
+const hreflangs = alternatesProp
+  ? locales.filter((l) => alternatesProp[l] !== undefined || l === locale)
+  : [...locales];
+
+const canonical = new URL(Astro.url.pathname, siteUrl).href;
+const ogImageUrl = new URL(ogImage, siteUrl).href;
+
+const home = localizePath('/', locale);
+// TODO etapa 4: mostrar el enlace solo si hay artículos publicados en el Magazine.
+const showMagazine = false;
+const nav: NavItem[] = [
+  { href: `${home}#servizi`, label: t(locale, 'nav.services') },
+  { href: `${home}#metodo`, label: t(locale, 'nav.method') },
+  ...(showMagazine
+    ? [{ href: localizePath('/magazine/', locale), label: t(locale, 'magazine.name') }]
+    : []),
+  { href: `${home}#contatti`, label: t(locale, 'nav.contact') },
+];
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  url: new URL('/', siteUrl).href,
+  areaServed: site.country,
+  address: {
+    '@type': 'PostalAddress',
+    addressRegion: site.region,
+    addressCountry: site.country,
+  },
+};
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {hreflangs.map((l) => (
+      <link rel="alternate" hreflang={l} href={new URL(alternates[l], siteUrl).href} />
+    ))}
+    {hreflangs.includes(defaultLocale) && (
+      <link
+        rel="alternate"
+        hreflang="x-default"
+        href={new URL(alternates[defaultLocale], siteUrl).href}
+      />
+    )}
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <meta name="theme-color" content="#0E1013" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={ogLocales[locale]} />
+    {locales
+      .filter((l) => l !== locale && hreflangs.includes(l))
+      .map((l) => (
+        <meta property="og:locale:alternate" content={ogLocales[l]} />
+      ))}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      {t(locale, 'a11y.skip')}
+    </a>
+    <div class="page">
+      <Header locale={locale} alternates={alternates} nav={nav} />
+      <MobileMenu locale={locale} alternates={alternates} nav={nav} />
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+      <Footer locale={locale} />
+    </div>
+  </body>
+</html>

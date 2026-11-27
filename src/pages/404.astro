@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { localizePath, t } from '../i18n/utils';
+
+// Astro sirve una única página 404 para todas las rutas: italiano por defecto,
+// con un enlace a la home en inglés.
+const locale = 'it';
+---
+
+<Base
+  locale={locale}
+  title={t(locale, 'meta.notFound.title')}
+  description={t(locale, 'meta.notFound.description')}
+  alternates={{ it: '/', en: '/en/' }}
+  noindex
+>
+  <section class="container nf">
+    <p class="eyebrow">404</p>
+    <h1 class="h2">{t(locale, 'notFound.title')}</h1>
+    <p class="nf__text">{t(locale, 'notFound.text')}</p>
+    <div class="nf__actions">
+      <a class="btn btn--primary" href={localizePath('/', 'it')}>
+        {t('it', 'notFound.back')}
+      </a>
+      <a class="btn btn--secondary" href={localizePath('/', 'en')} lang="en" hreflang="en">
+        {t('en', 'notFound.back')}
+      </a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    padding-block: var(--section-y);
+    min-height: 60vh;
+  }
+  .nf__text {
+    margin: 24px 0 0;
+    max-width: 560px;
+    color: var(--text-2);
+  }
+  .nf__actions {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+</style>

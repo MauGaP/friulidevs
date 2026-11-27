@@ -1,0 +1,209 @@
+---
+// Debe renderizarse FUERA del <header>: el backdrop-filter del header crea un
+// containing block que rompería el position: fixed del diálogo.
+import LangSwitch from './LangSwitch.astro';
+import type { NavItem } from './Header.astro';
+import { localizePath, t, type Locale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+  alternates: Record<Locale, string>;
+  nav: NavItem[];
+}
+const { locale, alternates, nav } = Astro.props;
+const contactHref = `${localizePath('/', locale)}#contatti`;
+---
+
+<dialog id="fd-menu" class="menu" aria-labelledby="fd-menu-title">
+  <div class="menu__top">
+    <span id="fd-menu-title" class="menu__label">
+      {t(locale, 'menu.label')}
+    </span>
+    <button class="menu__close" type="button" data-menu-close aria-label={t(locale, 'menu.close')}>
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 20 20"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="square"
+      >
+        <path d="M4 4l12 12"></path>
+        <path d="M16 4L4 16"></path>
+      </svg>
+    </button>
+  </div>
+  <nav aria-labelledby="fd-menu-title">
+    <ul class="menu__links" role="list">
+      {nav.map((item) => (
+        <li>
+          <a href={item.href} data-menu-link>
+            {item.label}
+            <span aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <div class="menu__bottom">
+    <a class="btn btn--primary" href={contactHref} data-menu-link>
+      {t(locale, 'cta.contact')} <span aria-hidden="true">→</span>
+    </a>
+    <LangSwitch class="menu__lang" locale={locale} alternates={alternates} />
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('fd-menu') as HTMLDialogElement | null;
+  const burger = document.getElementById('fd-burger');
+
+  if (dialog && burger) {
+    const setExpanded = (open: boolean) => burger.setAttribute('aria-expanded', String(open));
+
+    burger.addEventListener('click', () => {
+      dialog.showModal();
+      setExpanded(true);
+    });
+
+    // close() devuelve el foco al elemento que abrió el diálogo (la hamburguesa).
+    dialog.addEventListener('close', () => {
+      setExpanded(false);
+      burger.focus();
+    });
+
+    dialog.addEventListener('click', (event) => {
+      const target = event.target as Element;
+      if (target.closest('[data-menu-close], [data-menu-link]')) {
+        dialog.close();
+        return;
+      }
+      // Clic en el ::backdrop: el evento llega al propio <dialog>, fuera de su caja.
+      if (target === dialog) {
+        const r = dialog.getBoundingClientRect();
+        const inside =
+          event.clientX >= r.left &&
+          event.clientX <= r.right &&
+          event.clientY >= r.top &&
+          event.clientY <= r.bottom;
+        if (!inside) dialog.close();
+      }
+    });
+
+    // Si la ventana se ensancha por encima del punto de corte, cerrar el menú.
+    window.matchMedia('(min-width: 861px)').addEventListener('change', (mq) => {
+      if (mq.matches && dialog.open) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  .menu {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(86vw, 400px);
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 16px clamp(20px, 5vw, 32px) 32px;
+    background: var(--surface);
+    border: 0;
+    border-left: 1px solid var(--line-1);
+    color: var(--text);
+    overflow-y: auto;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition:
+      transform 450ms var(--ease),
+      overlay 450ms allow-discrete,
+      display 450ms allow-discrete;
+  }
+  .menu[open] {
+    display: flex;
+    transform: none;
+  }
+  @starting-style {
+    .menu[open] {
+      transform: translateX(100%);
+    }
+  }
+  .menu::backdrop {
+    background: rgb(8 9 11 / 0.6);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    transition:
+      opacity 450ms,
+      overlay 450ms allow-discrete,
+      display 450ms allow-discrete;
+  }
+  .menu[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    .menu[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .menu__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .menu__label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+  }
+  .menu__close {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid var(--line-3);
+    border-radius: var(--radius);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .menu__links {
+    display: flex;
+    flex-direction: column;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line-1);
+  }
+  .menu__links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 64px;
+    border-bottom: 1px solid var(--line-1);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-stretch: 112%;
+    font-size: 30px;
+    letter-spacing: -0.02em;
+  }
+  .menu__links span {
+    font-size: 20px;
+    color: var(--accent);
+  }
+  .menu__bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 40px;
+  }
+  .menu__bottom :global(.menu__lang) {
+    align-self: flex-start;
+  }
+</style>
