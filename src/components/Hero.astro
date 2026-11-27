@@ -35,7 +35,7 @@ const paragraphs = (['manifesto.1', 'manifesto.2', 'manifesto.3'] as const).map(
         <path data-l={l.i} d={l.d} />
       ))}
     </svg>
-    <!-- Lupa: se rellena desde el cliente solo con puntero fino (etapa 3). -->
+    <!-- Lupa: hero-lines.ts la rellena solo con puntero fino. -->
     <svg
       class="hero__svg hero__lens"
       viewBox="0 0 1440 900"
@@ -97,6 +97,13 @@ const paragraphs = (['manifesto.1', 'manifesto.2', 'manifesto.3'] as const).map(
     </div>
   </div>
 </section>
+
+<script>
+  import { initHeroLines } from './hero-lines';
+
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (hero) initHeroLines(hero);
+</script>
 
 <style>
   .hero {

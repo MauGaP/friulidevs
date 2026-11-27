@@ -112,9 +112,8 @@ const home = localizePath('/', locale);
     color: var(--text);
     cursor: pointer;
   }
-  /* Barra de progreso de lectura: se activa en la etapa de movimiento */
+  /* Barra de progreso de lectura: visible solo con scroll-driven animations (motion.css) */
   .header__progress {
-    display: none;
     position: absolute;
     left: 0;
     right: 0;
