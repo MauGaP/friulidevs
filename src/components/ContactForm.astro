@@ -1,10 +1,58 @@
 ---
-import { localizePath, t, type Locale } from '../i18n/utils';
+import { actions, isInputError } from 'astro:actions';
+import { contactFields, type ContactField } from '../lib/contact-schema';
+import { localizePath, t, type Locale, type TKey } from '../i18n/utils';
 
 interface Props {
   locale: Locale;
+  /** Valores enviados (solo en /contatti/, al volver con errores sin JS). */
+  values?: Partial<Record<ContactField, string>>;
 }
-const { locale } = Astro.props;
+const { locale, values = {} } = Astro.props;
+
+// Resultado de la Action: solo existe en la página renderizada en servidor (/contatti/),
+// cuando el formulario se envía sin JavaScript. En la home prerenderizada es undefined.
+const result = Astro.getActionResult(actions.contact);
+const sent = Boolean(result && !result.error);
+const fieldErrors: Partial<Record<string, string[]>> =
+  result?.error && isInputError(result.error) ? result.error.fields : {};
+const hasFieldErrors = Object.keys(fieldErrors).length > 0;
+const genericError = Boolean(result?.error && !hasFieldErrors);
+
+const errorKeys = ['required', 'email', 'consent', 'tooLong'];
+const errorText = (field: ContactField): string | undefined => {
+  const key = fieldErrors[field]?.[0];
+  if (!key) return undefined;
+  return t(locale, `form.error.${errorKeys.includes(key) ? key : 'required'}` as TKey);
+};
+const errors = Object.fromEntries(contactFields.map((f) => [f, errorText(f)])) as Record<
+  ContactField,
+  string | undefined
+>;
+const describedBy = (field: ContactField) => (errors[field] ? `cf-${field}-error` : undefined);
+
+// Sin JS, el formulario se envía a /contatti/ (renderizada en servidor) con ?_action=contact.
+const formAction = `${localizePath('/contatti/', locale)}${actions.contact}`;
+
+// Textos para el script de cliente.
+const messages = {
+  sending: t(locale, 'form.sending'),
+  success: t(locale, 'form.success'),
+  summary: t(locale, 'form.error.summary'),
+  generic: t(locale, 'form.error.generic'),
+  required: t(locale, 'form.error.required'),
+  email: t(locale, 'form.error.email'),
+  consent: t(locale, 'form.error.consent'),
+  tooLong: t(locale, 'form.error.tooLong'),
+};
+
+const statusText = sent
+  ? messages.success
+  : hasFieldErrors
+    ? messages.summary
+    : genericError
+      ? messages.generic
+      : '';
 
 // Líneas decorativas del fondo (del prototipo), en oscuro sobre el fondo piedra.
 const paths = [
@@ -43,77 +91,230 @@ const paths = [
       <p class="contact__text">{t(locale, 'contact.text')}</p>
     </div>
 
-    <form class="form" method="post" novalidate data-contact-form>
-      <div class="field">
-        <label for="cf-nome">{t(locale, 'form.name')}</label>
-        <input
-          id="cf-nome"
-          name="nome"
-          required
-          autocomplete="name"
-          placeholder={t(locale, 'form.namePh')}
-        />
+    <div class="form-wrap">
+      <div
+        class:list={[
+          'form__status',
+          { 'form__status--success': sent, 'form__status--error': hasFieldErrors || genericError },
+        ]}
+        role="status"
+        tabindex="-1"
+        data-form-status
+      >
+        {statusText}
       </div>
-      <div class="field">
-        <label for="cf-email">{t(locale, 'form.email')}</label>
-        <input
-          id="cf-email"
-          name="email"
-          type="email"
-          required
-          autocomplete="email"
-          placeholder={t(locale, 'form.emailPh')}
-        />
-      </div>
-      <div class="field">
-        <label for="cf-telefono">
-          {t(locale, 'form.phone')} <span class="field__hint">{t(locale, 'form.optional')}</span>
-        </label>
-        <input
-          id="cf-telefono"
-          name="telefono"
-          type="tel"
-          autocomplete="tel"
-          placeholder={t(locale, 'form.phonePh')}
-        />
-      </div>
-      <div class="field">
-        <label for="cf-azienda">
-          {t(locale, 'form.company')} <span class="field__hint">{t(locale, 'form.optional')}</span>
-        </label>
-        <input
-          id="cf-azienda"
-          name="azienda"
-          autocomplete="organization"
-          placeholder={t(locale, 'form.companyPh')}
-        />
-      </div>
-      <div class="field field--full">
-        <label for="cf-messaggio">{t(locale, 'form.message')}</label>
-        <textarea
-          id="cf-messaggio"
-          name="messaggio"
-          rows="5"
-          required
-          placeholder={t(locale, 'form.messagePh')}
-        ></textarea>
-      </div>
-      <div class="field field--full field--check">
-        <input id="cf-privacy" name="privacy" type="checkbox" required />
-        <label for="cf-privacy">
-          {t(locale, 'form.consentBefore')}
-          <a href={localizePath('/privacy/', locale)}>{t(locale, 'form.consentLink')}</a>
-          {t(locale, 'form.consentAfter')}
-        </label>
-      </div>
-      <div class="field--full">
-        <button class="form__submit" type="submit">
-          {t(locale, 'form.submit')} <span aria-hidden="true">→</span>
-        </button>
-      </div>
-    </form>
+
+      {!sent && (
+        <form
+          class="form"
+          method="post"
+          action={formAction}
+          novalidate
+          data-contact-form
+          data-messages={JSON.stringify(messages)}
+        >
+          <input type="hidden" name="lang" value={locale} />
+          <input type="hidden" name="ts" value="" data-ts />
+          <div class="hp" aria-hidden="true">
+            <label for="cf-website">{t(locale, 'form.honeypot')}</label>
+            <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <label for="cf-nome">{t(locale, 'form.name')}</label>
+            <input
+              id="cf-nome"
+              name="nome"
+              required
+              maxlength="200"
+              autocomplete="name"
+              placeholder={t(locale, 'form.namePh')}
+              value={values.nome}
+              aria-invalid={errors.nome ? 'true' : undefined}
+              aria-describedby={describedBy('nome')}
+            />
+            <p class="field__error" id="cf-nome-error" data-error-for="nome">
+              {errors.nome}
+            </p>
+          </div>
+          <div class="field">
+            <label for="cf-email">{t(locale, 'form.email')}</label>
+            <input
+              id="cf-email"
+              name="email"
+              type="email"
+              required
+              maxlength="254"
+              autocomplete="email"
+              placeholder={t(locale, 'form.emailPh')}
+              value={values.email}
+              aria-invalid={errors.email ? 'true' : undefined}
+              aria-describedby={describedBy('email')}
+            />
+            <p class="field__error" id="cf-email-error" data-error-for="email">
+              {errors.email}
+            </p>
+          </div>
+          <div class="field">
+            <label for="cf-telefono">
+              {t(locale, 'form.phone')}{' '}
+              <span class="field__hint">{t(locale, 'form.optional')}</span>
+            </label>
+            <input
+              id="cf-telefono"
+              name="telefono"
+              type="tel"
+              maxlength="50"
+              autocomplete="tel"
+              placeholder={t(locale, 'form.phonePh')}
+              value={values.telefono}
+              aria-invalid={errors.telefono ? 'true' : undefined}
+              aria-describedby={describedBy('telefono')}
+            />
+            <p class="field__error" id="cf-telefono-error" data-error-for="telefono">
+              {errors.telefono}
+            </p>
+          </div>
+          <div class="field">
+            <label for="cf-azienda">
+              {t(locale, 'form.company')}{' '}
+              <span class="field__hint">{t(locale, 'form.optional')}</span>
+            </label>
+            <input
+              id="cf-azienda"
+              name="azienda"
+              maxlength="200"
+              autocomplete="organization"
+              placeholder={t(locale, 'form.companyPh')}
+              value={values.azienda}
+              aria-invalid={errors.azienda ? 'true' : undefined}
+              aria-describedby={describedBy('azienda')}
+            />
+            <p class="field__error" id="cf-azienda-error" data-error-for="azienda">
+              {errors.azienda}
+            </p>
+          </div>
+          <div class="field field--full">
+            <label for="cf-messaggio">{t(locale, 'form.message')}</label>
+            <textarea
+              id="cf-messaggio"
+              name="messaggio"
+              rows="5"
+              required
+              maxlength="5000"
+              placeholder={t(locale, 'form.messagePh')}
+              aria-invalid={errors.messaggio ? 'true' : undefined}
+              aria-describedby={describedBy('messaggio')}
+              set:text={values.messaggio ?? ''}
+            />
+            <p class="field__error" id="cf-messaggio-error" data-error-for="messaggio">
+              {errors.messaggio}
+            </p>
+          </div>
+          <div class="field field--full">
+            <div class="field--check">
+              <input
+                id="cf-privacy"
+                name="privacy"
+                type="checkbox"
+                required
+                checked={values.privacy === 'on'}
+                aria-invalid={errors.privacy ? 'true' : undefined}
+                aria-describedby={describedBy('privacy')}
+              />
+              <label for="cf-privacy">
+                {t(locale, 'form.consentBefore')}
+                <a href={localizePath('/privacy/', locale)}>{t(locale, 'form.consentLink')}</a>
+                {t(locale, 'form.consentAfter')}
+              </label>
+            </div>
+            <p class="field__error" id="cf-privacy-error" data-error-for="privacy">
+              {errors.privacy}
+            </p>
+          </div>
+          <div class="field--full">
+            <button class="form__submit" type="submit">
+              {t(locale, 'form.submit')} <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+      )}
+    </div>
   </div>
 </section>
+
+<script>
+  import { actions, isInputError } from 'astro:actions';
+
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const status = document.querySelector<HTMLElement>('[data-form-status]');
+
+  if (form && status) {
+    const messages = JSON.parse(form.dataset.messages ?? '{}') as Record<string, string>;
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const ts = form.querySelector<HTMLInputElement>('[data-ts]');
+    if (ts) ts.value = String(Date.now());
+
+    const setStatus = (text: string, kind?: 'success' | 'error') => {
+      status.textContent = text;
+      status.classList.toggle('form__status--success', kind === 'success');
+      status.classList.toggle('form__status--error', kind === 'error');
+    };
+
+    const clearErrors = () => {
+      form.querySelectorAll<HTMLElement>('[data-error-for]').forEach((el) => {
+        el.textContent = '';
+        const field = form.elements.namedItem(el.dataset.errorFor ?? '') as HTMLElement | null;
+        field?.removeAttribute('aria-invalid');
+        field?.removeAttribute('aria-describedby');
+      });
+    };
+
+    const showFieldErrors = (fields: Record<string, string[] | undefined>) => {
+      let first: HTMLElement | null = null;
+      for (const [name, keys] of Object.entries(fields)) {
+        const key = keys?.[0];
+        const el = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+        const field = form.elements.namedItem(name) as HTMLElement | null;
+        if (!key || !el || !field) continue;
+        el.textContent = messages[key] ?? messages.required ?? '';
+        field.setAttribute('aria-invalid', 'true');
+        field.setAttribute('aria-describedby', el.id);
+        first ??= field;
+      }
+      first?.focus();
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearErrors();
+      setStatus(messages.sending ?? '');
+      if (submit) submit.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+
+      try {
+        const { error } = await actions.contact(new FormData(form));
+        if (!error) {
+          form.hidden = true;
+          setStatus(messages.success ?? '', 'success');
+          status.focus();
+          return;
+        }
+        if (isInputError(error)) {
+          setStatus(messages.summary ?? '', 'error');
+          showFieldErrors(error.fields);
+        } else {
+          setStatus(messages.generic ?? '', 'error');
+        }
+      } catch {
+        setStatus(messages.generic ?? '', 'error');
+      } finally {
+        if (submit) submit.disabled = false;
+        form.removeAttribute('aria-busy');
+      }
+    });
+  }
+</script>
 
 <style>
   .contact {
@@ -157,12 +358,46 @@ const paths = [
     color: var(--on-accent-2);
   }
 
-  .form {
+  .form-wrap {
     flex: 999 1 520px;
+    min-width: 0;
+  }
+  .form__status:empty {
+    display: none;
+  }
+  .form__status {
+    margin-bottom: 20px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .form__status:focus {
+    outline: none;
+  }
+  .form__status--error {
+    padding: 12px 16px;
+    border-left: 3px solid var(--on-accent);
+    background: var(--field-bg);
+  }
+  .form__status--success {
+    margin: 0;
+    padding: 40px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 400;
+  }
+
+  .form {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
     gap: 18px 20px;
     font-size: 15px;
+  }
+  .form[hidden] {
+    display: none;
+  }
+  .form[aria-busy='true'] {
+    opacity: 0.7;
   }
   .field {
     display: flex;
@@ -197,11 +432,24 @@ const paths = [
     color: var(--field-hint);
     opacity: 1;
   }
+  .field [aria-invalid='true'] {
+    border-color: var(--on-accent);
+    box-shadow: inset 0 0 0 1px var(--on-accent);
+  }
+  .field__error {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--on-accent);
+  }
+  .field__error:empty {
+    display: none;
+  }
   .form :focus-visible {
     outline-color: var(--on-accent);
   }
   .field--check {
-    flex-direction: row;
+    display: flex;
     gap: 12px;
     align-items: flex-start;
     min-height: 44px;
@@ -219,6 +467,14 @@ const paths = [
   .field--check a {
     color: var(--on-accent);
   }
+  /* Campo trampa: fuera de la vista y del árbol de accesibilidad */
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
   .form__submit {
     display: inline-flex;
     align-items: center;
@@ -234,6 +490,9 @@ const paths = [
     cursor: pointer;
   }
   .form__submit:hover {
-    background: #1b1f24;
+    background: var(--surface-3);
+  }
+  .form__submit:disabled {
+    cursor: progress;
   }
 </style>

@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
 import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 
@@ -19,6 +19,15 @@ export default defineConfig({
     locales: ['it', 'en'],
     defaultLocale: 'it',
     routing: { prefixDefaultLocale: false },
+  },
+  env: {
+    schema: {
+      // Formulario de contacto (API transaccional de Brevo). Opcionales para que el build
+      // no dependa de ellas; si faltan en producción, el envío falla con un error genérico.
+      BREVO_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      CONTACT_TO: envField.string({ context: 'server', access: 'secret', optional: true }),
+      CONTACT_FROM: envField.string({ context: 'server', access: 'secret', optional: true }),
+    },
   },
   integrations: [
     sitemap({

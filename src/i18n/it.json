@@ -113,5 +113,14 @@
   "magazine.back": "Tutti gli articoli",
   "magazine.published": "Pubblicato il",
   "magazine.readIn": "Read in English",
-  "magazine.rss": "Feed RSS del Magazine"
+  "magazine.rss": "Feed RSS del Magazine",
+  "form.sending": "Invio in corso…",
+  "form.error.required": "Questo campo è obbligatorio.",
+  "form.error.email": "Inserisci un indirizzo email valido.",
+  "form.error.consent": "Per inviare il messaggio devi accettare l’informativa sulla privacy.",
+  "form.error.tooLong": "Il testo è troppo lungo.",
+  "form.error.summary": "Controlla i campi evidenziati.",
+  "form.error.generic": "Non è stato possibile inviare il messaggio. Riprova più tardi.",
+  "form.honeypot": "Lascia vuoto questo campo",
+  "meta.contact.title": "Contatti — FriuliDevs"
 }

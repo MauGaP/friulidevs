@@ -459,5 +459,41 @@
   "magazine.rss": {
     "text": "Magazine RSS feed",
     "_status": "draft"
+  },
+  "form.sending": {
+    "text": "Sending…",
+    "_status": "draft"
+  },
+  "form.error.required": {
+    "text": "This field is required.",
+    "_status": "draft"
+  },
+  "form.error.email": {
+    "text": "Enter a valid email address.",
+    "_status": "draft"
+  },
+  "form.error.consent": {
+    "text": "To send the message you need to accept the privacy policy.",
+    "_status": "draft"
+  },
+  "form.error.tooLong": {
+    "text": "The text is too long.",
+    "_status": "draft"
+  },
+  "form.error.summary": {
+    "text": "Please check the highlighted fields.",
+    "_status": "draft"
+  },
+  "form.error.generic": {
+    "text": "The message could not be sent. Please try again later.",
+    "_status": "draft"
+  },
+  "form.honeypot": {
+    "text": "Leave this field empty",
+    "_status": "draft"
+  },
+  "meta.contact.title": {
+    "text": "Contact — FriuliDevs",
+    "_status": "draft"
   }
 }

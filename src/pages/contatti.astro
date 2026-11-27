@@ -1,0 +1,39 @@
+---
+// Destino del formulario cuando se envía SIN JavaScript: la Action se ejecuta en el
+// servidor y esta página muestra el resultado (errores por campo o confirmación).
+// Con JavaScript, el formulario de la home gestiona el envío en línea y no pasa por aquí.
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { actions } from 'astro:actions';
+import { localizePath, t } from '../i18n/utils';
+import type { ContactField } from '../lib/contact-schema';
+
+export const prerender = false;
+
+const locale = 'it';
+if (!Astro.getActionResult(actions.contact)) {
+  return Astro.redirect(`${localizePath('/', locale)}#contatti`, 303);
+}
+
+// Rellena de nuevo los campos si hay errores (el cuerpo de la petición sigue disponible).
+const values: Partial<Record<ContactField, string>> = {};
+try {
+  const data = await Astro.request.clone().formData();
+  for (const key of ['nome', 'email', 'telefono', 'azienda', 'messaggio', 'privacy'] as const) {
+    const value = data.get(key);
+    if (typeof value === 'string') values[key] = value;
+  }
+} catch {
+  // Sin cuerpo legible: el formulario se muestra vacío.
+}
+---
+
+<Base
+  locale={locale}
+  title={t(locale, 'meta.contact.title')}
+  description={t(locale, 'contact.text')}
+  noindex
+>
+  <h1 class="sr-only">{t(locale, 'meta.contact.title')}</h1>
+  <ContactForm locale={locale} values={values} />
+</Base>
