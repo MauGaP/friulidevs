@@ -3,7 +3,7 @@ import { defineConfig, envField } from 'astro/config';
 import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 
-const SITE = 'https://friulidevs.com';
+const SITE = 'https://www.friulidevs.com';
 
 export default defineConfig({
   site: SITE,

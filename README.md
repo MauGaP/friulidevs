@@ -97,11 +97,16 @@ El artículo `it/esempio-bozza.md` es solo un ejemplo para probar la plantilla: 
 
 ## Despliegue en Railway
 
-- `railway.json` ya define build (`npm run build`), arranque (`npm run start`), healthcheck
-  (`/health`) y región EU West (Ámsterdam). La región de la aplicación no garantiza que todos los tratamientos de los proveedores se limiten a la UE.
-- Configura en Railway las variables de Brevo (ver arriba).
-- El dominio público `https://friulidevs.com` ya está configurado para canonical, sitemap, RSS
-  y Open Graph. Vincular DNS y HTTPS al desplegar.
+- Servicio `friulidevs-web`, conectado a `MauGaP/friulidevs`, rama `main`, con despliegue automático.
+- Configuración aplicada en el panel: build `npm run build`, arranque `npm run start`,
+  healthcheck `/health`, EU West (Ámsterdam), una réplica y volumen `/data`.
+  Railway ya no permite activar `railway.json` en servicios nuevos; el archivo es una
+  referencia heredada. La región no garantiza que todos los tratamientos se limiten a la UE.
+- Variables de Brevo vinculadas a las compartidas de production; métricas en
+  `METRICS_DB_PATH=/data/ux-metrics.sqlite`.
+- Dominio canónico: `https://www.friulidevs.com` (canonical, sitemap, RSS y Open Graph).
+  DNSSEC se mantiene activo. Squarespace redirige `friulidevs.com` a `www` con 301
+  y conserva las rutas. Verificar propagación DNS y certificados tras los cambios.
 
 ### Cabeceras
 
@@ -121,7 +126,7 @@ actualizar también su texto legal; el despliegue no debe requerir una limpieza 
 
 - [x] Titular: Mauro Gabriel Pedano Parola; marca: FriuliDevs.
 - [x] Dominio comprado: friulidevs.com. Dominio público configurado en el código.
-- [x] Correo público: mauro@friulidevs.com. Activación pendiente, autorizada para el despliegue.
+- [x] Correo público: mauro@friulidevs.com. Buzón activado en Zoho por el titular.
 - [x] Contacto exclusivamente para responder y dar seguimiento al proyecto; sin marketing.
 - [x] Sin checkbox de aceptación. Se mantiene un aviso informativo y enlace a privacidad.
 - [x] Consultas que no se convierten en un trabajo: borrar datos y mensajes dentro de los
@@ -136,17 +141,17 @@ actualizar también su texto legal; el despliegue no debe requerir una limpieza 
 - [x] Brevo confirmado para enviar los mensajes del formulario únicamente al correo de Mauro.
       Se mantiene la integración existente; no se migra a Resend.
 - [x] Zoho Mail elegido como buzón de mauro@friulidevs.com para recibir y responder desde
-      su web o app, sin redirección a Gmail. Activación pendiente del despliegue.
+      su web o app, sin redirección a Gmail. Buzón activado por el titular.
 - [x] Railway confirmado como hosting de producción, con la configuración existente
-      en EU West (Ámsterdam). Despliegue y configuración operativa pendientes.
+      en EU West (Ámsterdam). Servicio desplegado y healthcheck superado.
 
 ### Despliegue: dominio, correo y formulario (diferidos por el titular)
 
-- [ ] Crear el buzón mauro@friulidevs.com en Zoho Mail, verificar la disponibilidad del plan
-      gratuito en el alta europea y configurar los registros MX. No se necesita redirección.
+- [x] Buzón mauro@friulidevs.com activado por el titular; MX, SPF y DKIM de Zoho EU configurados.
 - [ ] Verificar recepción de emails externos y respuesta desde la dirección pública; probar
       también una solicitud de derechos de privacidad. El correo debe funcionar antes del lanzamiento.
-- [ ] Configurar DNS, HTTPS, remitente verificado, SPF/DKIM/DMARC y secretos del servicio elegido.
+- [x] Remitente Brevo verificado, autenticación de dominio y secretos vinculados al servicio.
+- [ ] Verificar propagación de www, certificado HTTPS y redirección 301 del dominio raíz.
 - [ ] Probar entrega del formulario, Reply-To, errores y reintentos, con y sin JavaScript.
 - [ ] Configurar o documentar el borrado de consultas a 12 meses, también en el buzón y sus copias.
       Confirmar retención de proveedores y backups; no dejar datos recuperables más allá de lo necesario.
@@ -248,18 +253,21 @@ el alcance implementado sin notas de configuración ni borradores.
 - Brevo: friulidevs.com autenticado; mauro@friulidevs.com figura como remitente verificado.
   Añadidos TXT de verificación y CNAME brevo1/brevo2._domainkey en Squarespace.
   DMARC inicial: p=none, con informes dirigidos a mauro@friulidevs.com; no a terceros.
-- Railway: proyecto privado friulidevs, entorno production, todavía sin servicio desplegado.
-  CONTACT_FROM y CONTACT_TO guardadas como variables compartidas con mauro@friulidevs.com.
-  BREVO_API_KEY guardada como secreto en las variables compartidas de production; persistencia
-  comprobada tras recargar el panel. La clave no se guarda en el repositorio ni en esta documentación.
-  Al crear el servicio hay que referenciar esas variables; por sí solas no lo configuran.
+- Railway: proyecto friulidevs, entorno production, servicio friulidevs-web desplegado en
+  Ámsterdam desde main. Volumen persistente montado en /data para SQLite.
+  CONTACT_FROM, CONTACT_TO y BREVO_API_KEY vinculadas a las variables compartidas.
+  La clave no se guarda en el repositorio ni en esta documentación.
+- Dominio: CNAME www hacia Railway y TXT _railway-verify.www añadidos en Squarespace.
+  Redirección raíz → https://www.friulidevs.com guardada, permanente y conservando rutas;
+  Squarespace indica hasta 24–48 horas para activarla. DNSSEC y registros de correo preservados.
 - Clave Brevo creada tras la verificación telefónica, con nombre
   FriuliDevs Railway production contact y acceso restringido a Transactional email (All,
   mínimo disponible que permite enviar); ningún permiso en campañas, contactos o cuenta.
   Expiración: 28/11/2027 o 90 días de inactividad. Pendiente operativo: renovar antes de vencer
   y comprobar que sigue activa si el lanzamiento se retrasa más de 90 días.
-- Pendientes: crear/conectar el servicio, volumen de métricas, vincular secretos, revisar región,
-  desplegar cuando se autorice y probar entrega. No se enviaron mensajes de prueba.
+- Pendientes: confirmar dominio/HTTPS y probar entrega. No se enviaron mensajes de prueba.
+- Protección de main recomendada: pull requests, checks de CI y bloqueo de force push/borrado.
+  Pendiente de configurar; la visibilidad pública no concede permisos de escritura.
 
 ## Flujo editorial confirmado
 
