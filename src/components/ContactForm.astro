@@ -245,6 +245,25 @@ const statusText = sent
     const phoneInput = form.querySelector<HTMLInputElement>('[name="telefono"]');
     const phoneCountry = form.querySelector<HTMLSelectElement>('[name="telefonoPaese"]');
     if (phoneInput && phoneCountry) {
+      // Filter letters before the country picker processes typing, paste or autofill.
+      phoneInput.addEventListener('beforeinput', (event) => {
+        if (event.inputType === 'insertText' && event.data && /\p{L}/u.test(event.data)) {
+          event.preventDefault();
+        }
+      });
+      phoneInput.addEventListener('input', () => {
+        const value = phoneInput.value;
+        const clean = value.replace(/\p{L}/gu, '');
+        if (clean === value) return;
+        const start = value
+          .slice(0, phoneInput.selectionStart ?? value.length)
+          .replace(/\p{L}/gu, '').length;
+        const end = value
+          .slice(0, phoneInput.selectionEnd ?? value.length)
+          .replace(/\p{L}/gu, '').length;
+        phoneInput.value = clean;
+        phoneInput.setSelectionRange(start, end);
+      });
       const locale = form.dataset.locale === 'en' ? 'en' : 'it';
       const picker = intlTelInput(phoneInput, {
         initialCountry: phoneCountry.value.toLowerCase() as Iso2,
