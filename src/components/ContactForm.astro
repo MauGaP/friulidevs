@@ -1,5 +1,6 @@
 ---
 import { getCountries, getCountryCallingCode } from 'libphonenumber-js/max';
+import 'intl-tel-input/styles';
 import ContactMap from './ContactMap.astro';
 import MapCredits from './MapCredits.astro';
 import { actions, isInputError } from 'astro:actions';
@@ -96,6 +97,7 @@ const statusText = sent
           action={formAction}
           novalidate
           data-contact-form
+          data-locale={locale}
           data-messages={JSON.stringify(messages)}
         >
           <input type="hidden" name="lang" value={locale} />
@@ -145,7 +147,7 @@ const statusText = sent
               {t(locale, 'form.phone')}{' '}
               <span class="field__hint">{t(locale, 'form.optional')}</span>
             </label>
-            <label class="sr-only" for="cf-telefonoPaese">
+            <label class="sr-only" data-phone-fallback-label for="cf-telefonoPaese">
               {t(locale, 'form.phoneCountry')}
             </label>
             <select
@@ -228,6 +230,8 @@ const statusText = sent
 
 <script>
   import { actions, isInputError } from 'astro:actions';
+  import intlTelInput, { type Iso2 } from 'intl-tel-input';
+  import { it, en } from 'intl-tel-input/locale';
   import { parseContactPhone } from '../lib/contact-phone';
   import { countMetric } from '../lib/ux-metrics-client';
   import { isMetric } from '../lib/ux-metrics';
@@ -240,20 +244,37 @@ const statusText = sent
     const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
     const phoneInput = form.querySelector<HTMLInputElement>('[name="telefono"]');
     const phoneCountry = form.querySelector<HTMLSelectElement>('[name="telefonoPaese"]');
-    const normalizePhone = () => {
-      if (!phoneInput || !phoneCountry || !phoneInput.value.trim()) return;
-      const phone = parseContactPhone(phoneInput.value, phoneCountry.value);
-      if (phone?.country) {
-        phoneCountry.value = phone.country;
-        phoneInput.value = phone.formatNational();
-      }
-    };
-    phoneInput?.addEventListener('blur', normalizePhone);
-    phoneCountry?.addEventListener('change', () => {
-      phoneInput?.removeAttribute('aria-invalid');
-      const error = form.querySelector<HTMLElement>('[data-error-for="telefono"]');
-      if (error) error.textContent = '';
-    });
+    if (phoneInput && phoneCountry) {
+      const locale = form.dataset.locale === 'en' ? 'en' : 'it';
+      const picker = intlTelInput(phoneInput, {
+        initialCountry: phoneCountry.value.toLowerCase() as Iso2,
+        separateDialCode: true,
+        countrySearch: true,
+        countrySelectorMode: 'DROPDOWN',
+        countryNameLocale: locale,
+        uiTranslations: locale === 'it' ? it : en,
+        strictMode: false,
+        formatAsYouType: false,
+        placeholderNumberPolicy: 'OFF',
+      });
+      phoneCountry.hidden = true;
+      const fallbackLabel = form.querySelector<HTMLElement>('[data-phone-fallback-label]');
+      if (fallbackLabel) fallbackLabel.hidden = true;
+      const syncCountry = () => {
+        phoneCountry.value = picker.getSelectedCountry()?.iso2.toUpperCase() ?? 'IT';
+      };
+      syncCountry();
+      phoneInput.addEventListener('countrychange', syncCountry);
+      // Clear old submit errors while editing, without validating on each keystroke.
+      const clearPhoneError = () => {
+        phoneInput.removeAttribute('aria-invalid');
+        phoneInput.removeAttribute('aria-describedby');
+        const error = form.querySelector<HTMLElement>('[data-error-for="telefono"]');
+        if (error) error.textContent = '';
+      };
+      phoneInput.addEventListener('input', clearPhoneError);
+      phoneInput.addEventListener('countrychange', clearPhoneError);
+    }
     const ts = form.querySelector<HTMLInputElement>('[data-ts]');
     if (ts) ts.value = String(Date.now());
 
@@ -293,7 +314,6 @@ const statusText = sent
       event.preventDefault();
       countMetric('form_attempt');
       clearErrors();
-      normalizePhone();
       if (phoneInput?.value.trim() && !parseContactPhone(phoneInput.value, phoneCountry?.value)) {
         setStatus(messages.summary ?? '', 'error');
         showFieldErrors({ telefono: ['phone'] });
@@ -450,6 +470,35 @@ const statusText = sent
     border-radius: var(--radius);
     font-weight: 400;
     color: var(--on-accent);
+  }
+  .field select[hidden] {
+    display: none;
+  }
+  .field :global(.iti) {
+    width: 100%;
+    min-width: 0;
+    --iti-border-color: var(--field-line);
+    --iti-text-color: var(--on-accent);
+    --iti-hover-color: rgb(0 0 0 / 7%);
+    --iti-dialcode-color: var(--on-accent-2);
+    --iti-country-selector-bg: #e2d4b8;
+  }
+  .field :global(.iti input.iti__tel-input) {
+    width: 100%;
+    min-width: 0;
+  }
+  .field :global(.iti__selected-country) {
+    border-right: 1px solid var(--field-line);
+    padding-right: 8px;
+  }
+  .field :global(.iti__country-selector) {
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+  }
+  .field :global(.iti__search-input) {
+    min-height: 48px;
+    color: var(--on-accent);
+    background: transparent;
   }
   .field select {
     width: 100%;
