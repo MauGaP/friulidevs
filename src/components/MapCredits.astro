@@ -1,0 +1,57 @@
+<div class="map-credits container">
+  <details>
+    <summary>creditos</summary>
+    <div class="map-credits__links">
+      <a href="https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/">
+        © ISTAT
+      </a>
+      <span aria-hidden="true">·</span>
+      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://www.geoboundaries.org/">geoBoundaries</a>
+    </div>
+  </details>
+</div>
+
+<style>
+  .map-credits {
+    position: relative;
+    margin-top: -48px;
+    padding-bottom: 16px;
+    display: flex;
+    justify-content: flex-end;
+    color: #504c46;
+    font-size: 11px;
+  }
+  details {
+    max-width: 100%;
+    text-align: right;
+  }
+  summary {
+    width: fit-content;
+    margin-left: auto;
+    padding-block: 6px;
+    cursor: pointer;
+  }
+  .map-credits__links {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    overflow-x: auto;
+    padding-block: 4px;
+  }
+  a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+  a:hover,
+  summary:hover {
+    color: var(--on-accent);
+  }
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+</style>

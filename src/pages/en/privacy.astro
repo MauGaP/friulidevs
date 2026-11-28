@@ -1,5 +1,6 @@
 ---
 import Legal from '../../layouts/Legal.astro';
+import LegalContent from '../../components/LegalContent.astro';
 import { t } from '../../i18n/utils';
 
 const locale = 'en';
@@ -11,8 +12,5 @@ const locale = 'en';
   metaTitle={t(locale, 'meta.privacy.title')}
   description={t(locale, 'meta.privacy.description')}
 >
-  <!-- Texto legal pendiente de redacción y revisión: no rellenar sin validación. -->
-  <p class="placeholder">{t(locale, 'privacy.placeholder')}</p>
-  <h2 id="cookie">{t(locale, 'privacy.cookieTitle')}</h2>
-  <p class="placeholder">{t(locale, 'privacy.cookiePlaceholder')}</p>
+  <LegalContent locale={locale} kind="privacy" />
 </Legal>

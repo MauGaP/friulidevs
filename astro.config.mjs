@@ -3,9 +3,7 @@ import { defineConfig, envField } from 'astro/config';
 import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 
-// [DOMINIO] — sustituir por el dominio definitivo (p. ej. https://friulidevs.it).
-// `.example` es un TLD reservado: sirve de marcador hasta tener el dato.
-const SITE = 'https://dominio.example';
+const SITE = 'https://friulidevs.com';
 
 export default defineConfig({
   site: SITE,

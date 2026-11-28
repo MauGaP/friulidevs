@@ -1,4 +1,6 @@
 ---
+import ContactMap from './ContactMap.astro';
+import MapCredits from './MapCredits.astro';
 import { actions, isInputError } from 'astro:actions';
 import { contactFields, type ContactField } from '../lib/contact-schema';
 import { localizePath, t, type Locale, type TKey } from '../i18n/utils';
@@ -19,7 +21,7 @@ const fieldErrors: Partial<Record<string, string[]>> =
 const hasFieldErrors = Object.keys(fieldErrors).length > 0;
 const genericError = Boolean(result?.error && !hasFieldErrors);
 
-const errorKeys = ['required', 'email', 'consent', 'tooLong'];
+const errorKeys = ['required', 'email', 'tooLong'];
 const errorText = (field: ContactField): string | undefined => {
   const key = fieldErrors[field]?.[0];
   if (!key) return undefined;
@@ -42,7 +44,6 @@ const messages = {
   generic: t(locale, 'form.error.generic'),
   required: t(locale, 'form.error.required'),
   email: t(locale, 'form.error.email'),
-  consent: t(locale, 'form.error.consent'),
   tooLong: t(locale, 'form.error.tooLong'),
 };
 
@@ -53,36 +54,10 @@ const statusText = sent
     : genericError
       ? messages.generic
       : '';
-
-// Líneas decorativas del fondo (del prototipo), en oscuro sobre el fondo piedra.
-const paths = [
-  'M760 120c120-40 260-30 360 40s190 60 320 10',
-  'M700 190c150-50 300-20 400 50s200 70 340 20',
-  'M660 270c170-50 330-10 430 60s220 70 350 30',
-  'M640 360c180-40 350 0 450 70s230 60 350 20',
-  'M650 450c180-30 340 20 440 80s220 50 350 10',
-  'M690 540c160-20 320 30 420 80s210 40 330 0',
-  'M760 630c140-10 280 30 380 70s200 30 300 0',
-  'M1010 330c40-30 110-30 140 10s-20 80-80 70-90-50-60-80z',
-  'M980 320c60-50 160-50 200 10s-30 120-110 110-140-70-90-120z',
-];
 ---
 
 <section id="contatti" class="contact" aria-labelledby="contatti-title">
-  <svg
-    class="contact__lines"
-    viewBox="0 0 1440 760"
-    preserveAspectRatio="xMidYMid slice"
-    aria-hidden="true"
-    focusable="false"
-    fill="none"
-  >
-    <g class="drift">
-      {paths.map((d) => (
-        <path d={d} />
-      ))}
-    </g>
-  </svg>
+  <ContactMap />
   <div class="contact__inner container reveal">
     <div class="contact__intro">
       <h2 id="contatti-title" class="contact__title">
@@ -211,27 +186,10 @@ const paths = [
               {errors.messaggio}
             </p>
           </div>
-          <div class="field field--full">
-            <div class="field--check">
-              <input
-                id="cf-privacy"
-                name="privacy"
-                type="checkbox"
-                required
-                checked={values.privacy === 'on'}
-                aria-invalid={errors.privacy ? 'true' : undefined}
-                aria-describedby={describedBy('privacy')}
-              />
-              <label for="cf-privacy">
-                {t(locale, 'form.consentBefore')}
-                <a href={localizePath('/privacy/', locale)}>{t(locale, 'form.consentLink')}</a>
-                {t(locale, 'form.consentAfter')}
-              </label>
-            </div>
-            <p class="field__error" id="cf-privacy-error" data-error-for="privacy">
-              {errors.privacy}
-            </p>
-          </div>
+          <p class="form__privacy field--full">
+            {t(locale, 'form.privacyNotice')}{' '}
+            <a href={localizePath('/privacy/', locale)}>{t(locale, 'form.privacyLink')}</a>.
+          </p>
           <div class="field--full">
             <button class="form__submit" type="submit">
               {t(locale, 'form.submit')} <span aria-hidden="true">→</span>
@@ -241,10 +199,13 @@ const paths = [
       )}
     </div>
   </div>
+  <MapCredits />
 </section>
 
 <script>
   import { actions, isInputError } from 'astro:actions';
+  import { countMetric } from '../lib/ux-metrics-client';
+  import { isMetric } from '../lib/ux-metrics';
 
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
   const status = document.querySelector<HTMLElement>('[data-form-status]');
@@ -277,6 +238,8 @@ const paths = [
         const el = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
         const field = form.elements.namedItem(name) as HTMLElement | null;
         if (!key || !el || !field) continue;
+        const metric = `error_${name}`;
+        if (isMetric(metric)) countMetric(metric);
         el.textContent = messages[key] ?? messages.required ?? '';
         field.setAttribute('aria-invalid', 'true');
         field.setAttribute('aria-describedby', el.id);
@@ -287,6 +250,7 @@ const paths = [
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      countMetric('form_attempt');
       clearErrors();
       setStatus(messages.sending ?? '');
       if (submit) submit.disabled = true;
@@ -295,6 +259,7 @@ const paths = [
       try {
         const { error } = await actions.contact(new FormData(form));
         if (!error) {
+          countMetric('form_success');
           form.hidden = true;
           setStatus(messages.success ?? '', 'success');
           status.focus();
@@ -304,9 +269,11 @@ const paths = [
           setStatus(messages.summary ?? '', 'error');
           showFieldErrors(error.fields);
         } else {
+          countMetric('form_send_error');
           setStatus(messages.generic ?? '', 'error');
         }
       } catch {
+        countMetric('form_send_error');
         setStatus(messages.generic ?? '', 'error');
       } finally {
         if (submit) submit.disabled = false;
@@ -324,34 +291,29 @@ const paths = [
     color: var(--on-accent);
     color-scheme: light;
   }
-  .contact__lines {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    stroke: var(--on-accent);
-    stroke-opacity: 0.12;
-    stroke-width: 1.2;
-  }
   .contact__inner {
     position: relative;
     padding-block: clamp(80px, 10vw, 128px);
-    display: flex;
-    flex-wrap: wrap;
+    min-height: 760px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     gap: 56px;
-    align-items: flex-start;
+    align-items: start;
   }
   .contact__intro {
-    flex: 1 1 380px;
+    min-width: 0;
   }
   .contact__title {
+    position: relative;
+    z-index: 1;
     font-stretch: 116%;
     font-size: clamp(36px, 5.4vw, 76px);
     line-height: 1;
     letter-spacing: -0.035em;
   }
   .contact__text {
+    position: relative;
+    z-index: 1;
     margin: 24px 0 0;
     max-width: 400px;
     font-size: 19px;
@@ -359,8 +321,25 @@ const paths = [
   }
 
   .form-wrap {
-    flex: 999 1 520px;
+    position: relative;
     min-width: 0;
+    padding: 32px;
+    background: transparent;
+  }
+  @media (max-width: 1049px) {
+    .contact__inner {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+      gap: 32px;
+    }
+    .form-wrap {
+      padding: 28px;
+    }
+  }
+  @media (max-width: 480px) {
+    .form-wrap {
+      padding: 20px 16px;
+    }
   }
   .form__status:empty {
     display: none;
@@ -418,7 +397,7 @@ const paths = [
   .field textarea {
     min-height: 48px;
     padding: 0 14px;
-    background: var(--field-bg);
+    background: rgb(217 201 166 / 82%);
     border: 1px solid var(--field-line);
     border-radius: var(--radius);
     font-weight: 400;
@@ -448,24 +427,15 @@ const paths = [
   .form :focus-visible {
     outline-color: var(--on-accent);
   }
-  .field--check {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    min-height: 44px;
+  .form__privacy {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--on-accent-2);
   }
-  .field--check input {
-    width: 22px;
-    height: 22px;
-    margin: 2px 0 0;
-    accent-color: var(--on-accent);
-    flex: none;
-  }
-  .field--check label {
-    font-weight: 400;
-  }
-  .field--check a {
+  .form__privacy a {
     color: var(--on-accent);
+    text-underline-offset: 3px;
   }
   /* Campo trampa: fuera de la vista y del árbol de accesibilidad */
   .hp {

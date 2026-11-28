@@ -9,7 +9,10 @@ const { locale } = Astro.props;
 ---
 
 <footer class="footer container">
-  <p>{`© ${site.name} · ${t(locale, 'site.region')} · ${t(locale, 'footer.vat')} ${site.vat}`}</p>
+  <p>
+    {`© ${site.name} · ${t(locale, 'site.region')}`}
+    {site.vat && ` · ${t(locale, 'footer.vat')} ${site.vat}`}
+  </p>
   <nav aria-label={t(locale, 'a11y.footerNav')}>
     <ul role="list">
       <li>
@@ -23,11 +26,13 @@ const { locale } = Astro.props;
           {t(locale, 'footer.terms')}
         </a>
       </li>
-      <li>
-        <a href={site.linkedinUrl} rel="noopener">
-          {t(locale, 'footer.linkedin')}
-        </a>
-      </li>
+      {site.linkedinUrl && (
+        <li>
+          <a href={site.linkedinUrl} rel="noopener">
+            {t(locale, 'footer.linkedin')}
+          </a>
+        </li>
+      )}
     </ul>
   </nav>
 </footer>

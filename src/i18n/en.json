@@ -121,11 +121,11 @@
     "_status": "draft"
   },
   "meta.terms.title": {
-    "text": "Terms and conditions — FriuliDevs",
+    "text": "Legal notice — FriuliDevs",
     "_status": "draft"
   },
   "meta.terms.description": {
-    "text": "Terms and conditions of use of the FriuliDevs website.",
+    "text": "Information about the owner and use of the FriuliDevs website.",
     "_status": "draft"
   },
   "legal.eyebrow": {
@@ -136,28 +136,16 @@
     "text": "Privacy policy",
     "_status": "draft"
   },
-  "privacy.placeholder": {
-    "text": "[Privacy policy text to be drafted and reviewed]",
-    "_status": "draft"
-  },
   "privacy.cookieTitle": {
     "text": "Cookies",
     "_status": "draft"
   },
-  "privacy.cookiePlaceholder": {
-    "text": "[Cookie policy to be drafted and reviewed]",
-    "_status": "draft"
-  },
   "terms.title": {
-    "text": "Terms and conditions",
-    "_status": "draft"
-  },
-  "terms.placeholder": {
-    "text": "[Terms and conditions text to be drafted and reviewed]",
+    "text": "Legal notice",
     "_status": "draft"
   },
   "footer.terms": {
-    "text": "Terms",
+    "text": "Legal notice",
     "_status": "draft"
   },
   "hero.eyebrow1": {
@@ -193,11 +181,11 @@
     "_status": "draft"
   },
   "manifesto.2": {
-    "text": "Every company works in its own way. First we understand yours; then we build what you need to move forward.",
+    "text": "Every business works in its own way. First we understand how yours works, then we build the tools to help you grow.",
     "_status": "draft"
   },
   "manifesto.3": {
-    "text": "That way you can spend less time on repetitive tasks and more on people, ideas and what really *matters.*",
+    "text": "So you can spend less time on repetitive tasks and more on people, ideas and what really *matters.*",
     "_status": "draft"
   },
   "services.eyebrow": {
@@ -205,11 +193,11 @@
     "_status": "draft"
   },
   "services.title": {
-    "text": "A technology partner for projects of every kind.",
+    "text": "Technology that works for your business.",
     "_status": "draft"
   },
   "services.text": {
-    "text": "From websites to management software, with the same engineering rigour.",
+    "text": "From websites to business systems, we build solutions around your needs.",
     "_status": "draft"
   },
   "services.1.title": {
@@ -217,23 +205,23 @@
     "_status": "draft"
   },
   "services.1.text": {
-    "text": "We create applications and systems adapted to the way your business works, solving problems according to your needs.",
+    "text": "We build web and mobile applications tailored to the needs of your business.",
     "_status": "draft"
   },
   "services.2.title": {
-    "text": "Web development and modernisation",
+    "text": "Websites",
     "_status": "draft"
   },
   "services.2.text": {
-    "text": "We design and develop websites that reflect your company’s identity and make it easier to stay in touch with your customers.",
+    "text": "We create and refresh websites that tell your story and make it easy for customers to get in touch.",
     "_status": "draft"
   },
   "services.3.title": {
-    "text": "Process automation",
+    "text": "Automation and integrations",
     "_status": "draft"
   },
   "services.3.text": {
-    "text": "We automate your company’s repetitive tasks, so you can spend your time on what really matters.",
+    "text": "We connect your tools and automate repetitive tasks, reducing manual steps and errors.",
     "_status": "draft"
   },
   "services.4.title": {
@@ -241,55 +229,23 @@
     "_status": "draft"
   },
   "services.4.text": {
-    "text": "We integrate artificial intelligence into your processes to make better use of information, simplify tasks and discover new possibilities.",
+    "text": "We help you use artificial intelligence where it can make a difference: processing information, simplifying tasks and supporting everyday work.",
     "_status": "draft"
   },
   "services.5.title": {
-    "text": "Systems integration",
+    "text": "Systems modernisation",
     "_status": "draft"
   },
   "services.5.text": {
-    "text": "We connect applications, platforms and devices so they work together and share information without unnecessary manual steps.",
+    "text": "We update and improve the software you already use, building on what works and adapting it to new needs.",
     "_status": "draft"
   },
   "services.6.title": {
-    "text": "Technology modernisation",
-    "_status": "draft"
-  },
-  "services.6.text": {
-    "text": "We evolve your existing systems so they keep pace with the growth of your business, building on what already works.",
-    "_status": "draft"
-  },
-  "services.7.title": {
     "text": "Technology consulting",
     "_status": "draft"
   },
-  "services.7.text": {
-    "text": "We help you make technology decisions and find the solutions best suited to your company’s needs.",
-    "_status": "draft"
-  },
-  "services.8.title": {
-    "text": "Software quality",
-    "_status": "draft"
-  },
-  "services.8.text": {
-    "text": "We identify problems and improve the reliability, performance and quality of your applications with testing and automation strategies.",
-    "_status": "draft"
-  },
-  "services.9.title": {
-    "text": "Mobile app development",
-    "_status": "draft"
-  },
-  "services.9.text": {
-    "text": "We bring your products and services to the devices your customers and colleagues use every day.",
-    "_status": "draft"
-  },
-  "services.10.title": {
-    "text": "Design and user experience",
-    "_status": "draft"
-  },
-  "services.10.text": {
-    "text": "We design intuitive digital experiences, caring for both your brand identity and the needs of the people who use your products.",
+  "services.6.text": {
+    "text": "We help you work out where to start, weigh up the options and choose the right solutions for your business.",
     "_status": "draft"
   },
   "method.eyebrow": {
@@ -297,7 +253,7 @@
     "_status": "draft"
   },
   "method.title": {
-    "text": "Layer by layer, from problem to solution.",
+    "text": "From problem to solution, together.",
     "_status": "draft"
   },
   "method.1.title": {
@@ -305,7 +261,7 @@
     "_status": "draft"
   },
   "method.1.text": {
-    "text": "We listen, observe how you work and define the real problem.",
+    "text": "We listen to your needs and understand what could work better.",
     "_status": "draft"
   },
   "method.2.title": {
@@ -313,7 +269,7 @@
     "_status": "draft"
   },
   "method.2.text": {
-    "text": "We choose the simplest architecture that solves the problem.",
+    "text": "Together, we define the solution and the steps to build it, keeping its everyday users in mind.",
     "_status": "draft"
   },
   "method.3.title": {
@@ -321,7 +277,7 @@
     "_status": "draft"
   },
   "method.3.text": {
-    "text": "Iterative development, frequent releases, quality verified at every step.",
+    "text": "We build and test the software, working closely with you throughout.",
     "_status": "draft"
   },
   "method.4.title": {
@@ -329,35 +285,35 @@
     "_status": "draft"
   },
   "method.4.text": {
-    "text": "Maintenance and continuous improvement, together with you.",
+    "text": "We support you over time, adapting the software as your needs change.",
     "_status": "draft"
   },
   "audience.eyebrow": {
-    "text": "Who we work for",
+    "text": "When we can help",
     "_status": "draft"
   },
   "audience.title": {
-    "text": "For companies that want to work better, every day.",
+    "text": "When the way you work needs to change.",
     "_status": "draft"
   },
   "audience.1": {
-    "text": "Small and medium-sized enterprises",
+    "text": "Manual tasks take up too much time.",
     "_status": "draft"
   },
   "audience.2": {
-    "text": "Industry and manufacturing",
+    "text": "Your tools don’t communicate with each other.",
     "_status": "draft"
   },
   "audience.3": {
-    "text": "Companies modernising their systems",
+    "text": "Your software no longer meets your business needs.",
     "_status": "draft"
   },
   "audience.4": {
-    "text": "Organisations digitalising their processes",
+    "text": "Your website no longer reflects what you do.",
     "_status": "draft"
   },
   "audience.5": {
-    "text": "Anyone looking for tailored solutions",
+    "text": "You have an idea, but don’t know where to start.",
     "_status": "draft"
   },
   "contact.title": {
@@ -412,16 +368,12 @@
     "text": "Tell us what you need…",
     "_status": "draft"
   },
-  "form.consentBefore": {
-    "text": "I have read and accept the ",
+  "form.privacyNotice": {
+    "text": "We use your details only to respond to your enquiry and follow up on the project you contact us about, not for marketing campaigns.",
     "_status": "draft"
   },
-  "form.consentLink": {
-    "text": "privacy policy",
-    "_status": "draft"
-  },
-  "form.consentAfter": {
-    "text": ".",
+  "form.privacyLink": {
+    "text": "Privacy policy",
     "_status": "draft"
   },
   "form.submit": {
@@ -472,10 +424,6 @@
     "text": "Enter a valid email address.",
     "_status": "draft"
   },
-  "form.error.consent": {
-    "text": "To send the message you need to accept the privacy policy.",
-    "_status": "draft"
-  },
   "form.error.tooLong": {
     "text": "The text is too long.",
     "_status": "draft"
@@ -494,6 +442,10 @@
   },
   "meta.contact.title": {
     "text": "Contact — FriuliDevs",
+    "_status": "draft"
+  },
+  "privacy.controller": {
+    "text": "Data controller",
     "_status": "draft"
   }
 }

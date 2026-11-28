@@ -18,7 +18,7 @@ const magazine = defineCollection({
       cover: image(),
       coverAlt: z.string(),
       lang: z.enum(['it', 'en']),
-      draft: z.boolean().default(false),
+      draft: z.boolean().default(true),
     }),
 });
 

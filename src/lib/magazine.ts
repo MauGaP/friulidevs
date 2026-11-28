@@ -4,10 +4,10 @@ import { localizePath, type Locale } from '../i18n/utils';
 export type Article = CollectionEntry<'magazine'>;
 
 /**
- * Los borradores solo se ven en desarrollo (`npm run dev`) o en el build de los tests
- * (MAGAZINE_INCLUDE_DRAFTS=1, ver `npm run test:e2e`). Nunca en el build de producción.
+ * Los borradores requieren una vista previa explícita (MAGAZINE_INCLUDE_DRAFTS=1).
+ * Desarrollo y producción ocultan borradores por defecto. No activar esta variable en Railway.
  */
-const includeDrafts = import.meta.env.DEV || process.env.MAGAZINE_INCLUDE_DRAFTS === '1';
+const includeDrafts = process.env.MAGAZINE_INCLUDE_DRAFTS === '1';
 
 /** Artículos visibles de un idioma, del más reciente al más antiguo. */
 export async function getArticles(locale: Locale): Promise<Article[]> {

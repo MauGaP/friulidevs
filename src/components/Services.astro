@@ -5,7 +5,7 @@ interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
-const services = Array.from({ length: 10 }, (_, n) => ({
+const services = Array.from({ length: 6 }, (_, n) => ({
   title: t(locale, `services.${n + 1}.title` as TKey),
   text: t(locale, `services.${n + 1}.text` as TKey),
 }));
@@ -22,8 +22,8 @@ const services = Array.from({ length: 10 }, (_, n) => ({
     <p class="section-head__text">{t(locale, 'services.text')}</p>
   </div>
   <ul class="cards" role="list">
-    {services.map((s) => (
-      <li class="card svc">
+    {services.map((s, index) => (
+      <li class="card svc" data-ux-card={index + 1}>
         <span class="svc__top" aria-hidden="true">
           <span class="svc__dash" />
           <span class="arr">→</span>

@@ -26,7 +26,6 @@ export const contactSchema = z.object({
   telefono: optionalText(50),
   azienda: optionalText(200),
   messaggio: requiredText(5000),
-  privacy: z.boolean({ error: 'consent' }).refine((v) => v, { error: 'consent' }),
   lang: z.enum(['it', 'en']).default('it'),
   // Antispam: campo trampa (debe llegar vacío) y marca de tiempo puesta por JS al cargar.
   website: z.string().optional(),
@@ -34,12 +33,5 @@ export const contactSchema = z.object({
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;
-export const contactFields = [
-  'nome',
-  'email',
-  'telefono',
-  'azienda',
-  'messaggio',
-  'privacy',
-] as const;
+export const contactFields = ['nome', 'email', 'telefono', 'azienda', 'messaggio'] as const;
 export type ContactField = (typeof contactFields)[number];

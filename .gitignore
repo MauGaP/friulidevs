@@ -26,3 +26,8 @@ pnpm-debug.log*
 # Playwright
 test-results/
 playwright-report/
+
+# Local aggregate metrics (production uses a persistent volume)
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

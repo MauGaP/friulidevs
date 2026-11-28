@@ -1,0 +1,47 @@
+---
+import { legalContent } from '../data/legal-content';
+import { site } from '../config/site';
+import { localizePath, type Locale } from '../i18n/utils';
+interface Props {
+  locale: Locale;
+  kind: 'privacy' | 'terms';
+}
+const { locale, kind } = Astro.props;
+const content = legalContent[locale];
+---
+
+{content[kind].map((section, index) => (
+  <section>
+    <h2 id={'id' in section ? section.id : undefined}>{section.title}</h2>
+    {section.paragraphs.map((paragraph) => (
+      <p>{paragraph}</p>
+    ))}
+    {index === 0 && (
+      <p>
+        {content.contactLabel}: <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+    )}
+  </section>
+))}
+{kind === 'terms' ? (
+  <p>
+    <a href={localizePath('/privacy/', locale)}>{content.privacyLink}</a>
+  </p>
+) : (
+  <ul>
+    <li>
+      <a href="https://www.garanteprivacy.it/">{content.authorityLink}</a>
+    </li>
+    <li>
+      <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">{content.regulationLink}</a>
+    </li>
+  </ul>
+)}
+
+<style>
+  a {
+    color: var(--accent);
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+</style>
