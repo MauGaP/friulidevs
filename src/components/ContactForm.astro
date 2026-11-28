@@ -1,4 +1,5 @@
 ---
+import { getCountries, getCountryCallingCode } from 'libphonenumber-js/max';
 import ContactMap from './ContactMap.astro';
 import MapCredits from './MapCredits.astro';
 import { actions, isInputError } from 'astro:actions';
@@ -21,7 +22,15 @@ const fieldErrors: Partial<Record<string, string[]>> =
 const hasFieldErrors = Object.keys(fieldErrors).length > 0;
 const genericError = Boolean(result?.error && !hasFieldErrors);
 
-const errorKeys = ['required', 'email', 'tooLong'];
+const countryNames = new Intl.DisplayNames([locale], { type: 'region' });
+const countries = getCountries()
+  .map((code) => ({
+    code,
+    name: countryNames.of(code) ?? code,
+    prefix: getCountryCallingCode(code),
+  }))
+  .sort((a, b) => a.name.localeCompare(b.name, locale));
+const errorKeys = ['required', 'email', 'tooLong', 'phone'];
 const errorText = (field: ContactField): string | undefined => {
   const key = fieldErrors[field]?.[0];
   if (!key) return undefined;
@@ -45,6 +54,7 @@ const messages = {
   required: t(locale, 'form.error.required'),
   email: t(locale, 'form.error.email'),
   tooLong: t(locale, 'form.error.tooLong'),
+  phone: t(locale, 'form.error.phone'),
 };
 
 const statusText = sent
@@ -135,6 +145,20 @@ const statusText = sent
               {t(locale, 'form.phone')}{' '}
               <span class="field__hint">{t(locale, 'form.optional')}</span>
             </label>
+            <label class="sr-only" for="cf-telefonoPaese">
+              {t(locale, 'form.phoneCountry')}
+            </label>
+            <select
+              id="cf-telefonoPaese"
+              name="telefonoPaese"
+              aria-label={t(locale, 'form.phoneCountry')}
+            >
+              {countries.map(({ code, name, prefix }) => (
+                <option value={code} selected={code === (values.telefonoPaese || 'IT')}>
+                  {name} (+{prefix})
+                </option>
+              ))}
+            </select>
             <input
               id="cf-telefono"
               name="telefono"
@@ -204,6 +228,7 @@ const statusText = sent
 
 <script>
   import { actions, isInputError } from 'astro:actions';
+  import { parseContactPhone } from '../lib/contact-phone';
   import { countMetric } from '../lib/ux-metrics-client';
   import { isMetric } from '../lib/ux-metrics';
 
@@ -213,6 +238,22 @@ const statusText = sent
   if (form && status) {
     const messages = JSON.parse(form.dataset.messages ?? '{}') as Record<string, string>;
     const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const phoneInput = form.querySelector<HTMLInputElement>('[name="telefono"]');
+    const phoneCountry = form.querySelector<HTMLSelectElement>('[name="telefonoPaese"]');
+    const normalizePhone = () => {
+      if (!phoneInput || !phoneCountry || !phoneInput.value.trim()) return;
+      const phone = parseContactPhone(phoneInput.value, phoneCountry.value);
+      if (phone?.country) {
+        phoneCountry.value = phone.country;
+        phoneInput.value = phone.formatNational();
+      }
+    };
+    phoneInput?.addEventListener('blur', normalizePhone);
+    phoneCountry?.addEventListener('change', () => {
+      phoneInput?.removeAttribute('aria-invalid');
+      const error = form.querySelector<HTMLElement>('[data-error-for="telefono"]');
+      if (error) error.textContent = '';
+    });
     const ts = form.querySelector<HTMLInputElement>('[data-ts]');
     if (ts) ts.value = String(Date.now());
 
@@ -252,6 +293,12 @@ const statusText = sent
       event.preventDefault();
       countMetric('form_attempt');
       clearErrors();
+      normalizePhone();
+      if (phoneInput?.value.trim() && !parseContactPhone(phoneInput.value, phoneCountry?.value)) {
+        setStatus(messages.summary ?? '', 'error');
+        showFieldErrors({ telefono: ['phone'] });
+        return;
+      }
       setStatus(messages.sending ?? '');
       if (submit) submit.disabled = true;
       form.setAttribute('aria-busy', 'true');
@@ -394,6 +441,7 @@ const statusText = sent
     color: var(--field-hint);
   }
   .field input:not([type='checkbox']),
+  .field select,
   .field textarea {
     min-height: 48px;
     padding: 0 14px;
@@ -402,6 +450,11 @@ const statusText = sent
     border-radius: var(--radius);
     font-weight: 400;
     color: var(--on-accent);
+  }
+  .field select {
+    width: 100%;
+    min-width: 0;
+    text-overflow: ellipsis;
   }
   .field textarea {
     padding-block: 12px;

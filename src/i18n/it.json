@@ -85,7 +85,7 @@
   "form.email": "Email",
   "form.emailPh": "La tua email",
   "form.phone": "Telefono",
-  "form.phonePh": "+39",
+  "form.phonePh": "312 345 6789",
   "form.company": "Azienda",
   "form.companyPh": "La tua azienda",
   "form.optional": "(facoltativo)",
@@ -110,5 +110,7 @@
   "form.error.generic": "Non è stato possibile inviare il messaggio. Riprova più tardi.",
   "form.honeypot": "Lascia vuoto questo campo",
   "meta.contact.title": "Contatti — FriuliDevs",
-  "privacy.controller": "Titolare del trattamento"
+  "privacy.controller": "Titolare del trattamento",
+  "form.phoneCountry": "Paese / prefisso",
+  "form.error.phone": "Inserisci un numero valido per il paese selezionato, oppure un numero completo con prefisso internazionale."
 }

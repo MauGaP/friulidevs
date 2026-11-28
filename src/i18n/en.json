@@ -344,10 +344,7 @@
     "text": "Phone",
     "_status": "draft"
   },
-  "form.phonePh": {
-    "text": "+39",
-    "_status": "draft"
-  },
+  "form.phonePh": "Phone number",
   "form.company": {
     "text": "Company",
     "_status": "draft"
@@ -447,5 +444,7 @@
   "privacy.controller": {
     "text": "Data controller",
     "_status": "draft"
-  }
+  },
+  "form.phoneCountry": "Country / calling code",
+  "form.error.phone": "Enter a valid number for the selected country, or a full number with an international calling code."
 }

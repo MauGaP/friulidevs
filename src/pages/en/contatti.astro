@@ -19,7 +19,14 @@ if (!Astro.getActionResult(actions.contact)) {
 const values: Partial<Record<ContactField, string>> = {};
 try {
   const data = await Astro.request.clone().formData();
-  for (const key of ['nome', 'email', 'telefono', 'azienda', 'messaggio'] as const) {
+  for (const key of [
+    'nome',
+    'email',
+    'telefono',
+    'telefonoPaese',
+    'azienda',
+    'messaggio',
+  ] as const) {
     const value = data.get(key);
     if (typeof value === 'string') values[key] = value;
   }

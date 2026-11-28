@@ -1,3 +1,4 @@
+import { contactEmail } from '../lib/contact-email';
 import { ActionError, defineAction } from 'astro:actions';
 import { BREVO_API_KEY, CONTACT_FROM, CONTACT_TO } from 'astro:env/server';
 import { contactSchema, type ContactInput } from '../lib/contact-schema';
@@ -29,16 +30,6 @@ async function sendWithBrevo(input: ContactInput): Promise<void> {
     throw new ActionError({ code: 'INTERNAL_SERVER_ERROR', message: 'not-configured' });
   }
 
-  const lines = [
-    `Nome: ${input.nome}`,
-    `Email: ${input.email}`,
-    `Telefono: ${input.telefono || '—'}`,
-    `Azienda: ${input.azienda || '—'}`,
-    `Lingua: ${input.lang}`,
-    '',
-    input.messaggio,
-  ];
-
   const response = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: {
@@ -47,11 +38,10 @@ async function sendWithBrevo(input: ContactInput): Promise<void> {
       accept: 'application/json',
     },
     body: JSON.stringify({
-      sender: { email: CONTACT_FROM, name: 'FriuliDevs — sito web' },
+      sender: { email: CONTACT_FROM, name: 'FriuliDevs — Contacto web' },
       to: [{ email: CONTACT_TO }],
       replyTo: { email: input.email, name: input.nome },
-      subject: `Nuovo messaggio dal sito — ${input.nome}`,
-      textContent: lines.join('\n'),
+      ...contactEmail(input),
     }),
     signal: AbortSignal.timeout(10_000),
   });
