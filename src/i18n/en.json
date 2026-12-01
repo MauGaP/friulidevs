@@ -381,6 +381,10 @@
     "text": "Thank you! We’ll get back to you as soon as possible.",
     "_status": "draft"
   },
+  "form.mapCredits": {
+    "text": "credits",
+    "_status": "draft"
+  },
   "meta.magazine.description": {
     "text": "Technology, ideas and opinions from the industry.",
     "_status": "draft"

@@ -85,7 +85,7 @@ export const legalContent = {
         title: '3. Contenuti e materiali di terzi',
         paragraphs: [
           'I diritti sui contenuti originali del sito restano ai rispettivi titolari. Il loro utilizzo è consentito nei limiti di legge e delle eventuali licenze applicabili.',
-          'I dati geografici del fondo della sezione di contatto provengono da ISTAT, OpenStreetMap e geoBoundaries. Le relative attribuzioni sono disponibili nel comando “creditos” della stessa sezione; le licenze dei materiali di terzi restano applicabili.',
+          'I dati geografici del fondo della sezione di contatto provengono da ISTAT, OpenStreetMap e geoBoundaries. Le relative attribuzioni sono disponibili nel comando “crediti” della stessa sezione; le licenze dei materiali di terzi restano applicabili.',
         ],
       },
       {
@@ -188,7 +188,7 @@ export const legalContent = {
         title: '3. Content and third-party materials',
         paragraphs: [
           'Rights to original website content remain with their respective holders. Content may be used as permitted by law and any applicable licences.',
-          'Geographic data in the contact section background comes from ISTAT, OpenStreetMap and geoBoundaries. Attribution is available through the “creditos” control in that section; licences for third-party materials continue to apply.',
+          'Geographic data in the contact section background comes from ISTAT, OpenStreetMap and geoBoundaries. Attribution is available through the “credits” control in that section; licences for third-party materials continue to apply.',
         ],
       },
       {

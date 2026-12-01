@@ -1,6 +1,15 @@
+---
+import { t, type Locale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
 <div class="map-credits container">
   <details>
-    <summary>creditos</summary>
+    <summary>{t(locale, 'form.mapCredits')}</summary>
     <div class="map-credits__links">
       <a href="https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/">
         © ISTAT
