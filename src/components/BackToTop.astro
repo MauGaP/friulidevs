@@ -1,0 +1,95 @@
+---
+import { t, type Locale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<button class="back-to-top" type="button" aria-label={t(locale, 'a11y.backToTop')} hidden>
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+    <path
+      d="M12 19V5M5 12l7-7 7 7"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    ></path>
+  </svg>
+</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.back-to-top');
+  if (button) {
+    // Sin JS el botón queda oculto: no tendría función.
+    button.hidden = false;
+    const update = () => {
+      button.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.8);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    button.addEventListener('click', () => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      // El foco vuelve al inicio para que teclado y lectores de pantalla sigan el salto.
+      document.querySelector<HTMLElement>('.header__logo')?.focus({ preventScroll: true });
+    });
+  }
+</script>
+
+<style>
+  .back-to-top {
+    position: fixed;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 4;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--line-4);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(6px);
+    color: var(--accent);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition:
+      opacity 0.25s var(--ease),
+      transform 0.25s var(--ease),
+      visibility 0s linear 0.25s,
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .back-to-top:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .back-to-top:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  @media (min-width: 700px) {
+    .back-to-top {
+      right: 24px;
+      bottom: 24px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .back-to-top {
+      transform: none;
+      transition: none;
+    }
+  }
+</style>

@@ -12,6 +12,7 @@ import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal
 import Header, { type NavItem } from '../components/Header.astro';
 import MobileMenu from '../components/MobileMenu.astro';
 import Footer from '../components/Footer.astro';
+import BackToTop from '../components/BackToTop.astro';
 import { site } from '../config/site';
 import { hasArticles } from '../lib/magazine';
 import {
@@ -160,6 +161,7 @@ const organization = {
       </main>
       <Footer locale={locale} />
     </div>
+    <BackToTop locale={locale} />
     <script>
       import { startMetrics } from '../lib/ux-metrics-client';
       void startMetrics();

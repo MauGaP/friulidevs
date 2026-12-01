@@ -124,4 +124,23 @@ const steps = Array.from({ length: 4 }, (_, n) => ({
     flex: 1 1 360px;
     color: var(--muted);
   }
+  /* En móvil el número pasa a una columna estrecha y deja el ancho al texto. */
+  @media (max-width: 699px) {
+    .step {
+      grid-template-columns: 48px minmax(0, 1fr);
+      gap: 16px;
+      padding: 24px 0;
+    }
+    .step__n {
+      font-size: 28px;
+      line-height: 1.2;
+    }
+    .step__title {
+      min-width: 0;
+      font-size: 24px;
+    }
+    .step__text {
+      flex-basis: 100%;
+    }
+  }
 </style>

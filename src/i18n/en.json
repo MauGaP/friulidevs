@@ -40,6 +40,10 @@
     "text": "Legal and social links",
     "_status": "draft"
   },
+  "a11y.backToTop": {
+    "text": "Back to top of page",
+    "_status": "draft"
+  },
   "lang.label": {
     "text": "Language",
     "_status": "draft"
